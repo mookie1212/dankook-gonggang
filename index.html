@@ -1,0 +1,1825 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script>document.documentElement.lang='ko'</script>
+<title>단국 공강 루틴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&family=Italiana&display=swap" rel="stylesheet">
+<style>
+/* 단국 공강 루틴 · 과잠 (department varsity jacket)
+   WOOL    deep varsity navy owns the header and the next-gap card, finished with a rib-knit hem (gold + ivory stripes)
+   PATCH   stop numbers are chenille patches: activity-coloured disc + stitched ring, the same on hero, timeline, cards and map
+   GOLD    reserved for "now / selected" only
+   TYPE    IBM Plex Sans KR · 12 tag · 13 caption · 14 secondary · 16 body · 19 h3 · 24 h2 · 30 h1 · 44 board time */
+:root{color-scheme:light dark;
+--font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+--wool:light-dark(#1c1611,#2a2119);--wool-2:light-dark(#2b2119,#3a2d21);--gold:#d6a066;--ivory:#f3ead9;
+--bg:light-dark(#f4efe6,#0a0908);--card:light-dark(#fffdf8,#15120f);--sunk:light-dark(#ece4d6,#1e1a16);
+--ink:light-dark(#1b1510,#f1e9dc);--mute:light-dark(#5e5244,#b3a796);--line:light-dark(#ddd2c1,#2f2822);--line2:light-dark(#1c1611,#d9cbb5);
+--acc:light-dark(#1f4fa8,#8db4ff);--on-acc:light-dark(#ffffff,#0a0f1f);--warn:light-dark(#b42318,#ff9a8a);
+--focus:light-dark(#1f4fa8,#e8b27a);--hero:var(--wool);--amber:var(--gold);
+--c-class:light-dark(#3b2e23,#74604b);--c-study:#2453b3;--c-meal:#c84a0c;--c-rest:#13803f;--c-cafe:#7b3fa0;--c-play:#c8102e;
+--c-mine:#5a4f45;--c-move:light-dark(#a99c8b,#6b5f52);--on-c:#ffffff;
+--r:10px;--r-l:16px;
+--lift:0 1px 2px rgba(27,21,16,.06),0 10px 28px -14px rgba(27,21,16,.32);
+--ease:cubic-bezier(.16,1,.3,1);
+--rib:linear-gradient(var(--wool) 0 3px,var(--gold) 3px 7px,var(--wool) 7px 10px,var(--ivory) 10px 13px,var(--wool) 13px 16px);
+--knit:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:color-mix(in srgb,var(--mute) 45%,transparent) transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h2{font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.03em;margin:0}
+h3{font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.025em;margin:44px 0 14px}
+h1,h2,h3,h4{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:var(--acc);text-underline-offset:3px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top :focus-visible,.hero :focus-visible{outline-color:var(--gold)}
+::selection{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit}
+input{caret-color:var(--acc)}
+button{font:inherit;color:inherit}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);width:100%;transition:border-color .18s,box-shadow .18s}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--mute) 70%,var(--line))}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 16%,transparent);outline:none}
+input:focus-visible,select:focus-visible{outline:none}
+input::placeholder{color:color-mix(in srgb,var(--mute) 85%,var(--card))}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc);box-shadow:none}
+input[type=time]{font-variant-numeric:tabular-nums}
+.sub{color:var(--mute);font-size:13px}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+.miss{color:var(--warn)}
+.link{font-size:14px;font-weight:500;background:none;border:0;color:var(--acc);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer;padding:4px 0;min-height:32px;position:relative}
+.link:hover{text-decoration-thickness:2.5px}
+.link::after{content:"";position:absolute;left:-4px;right:-4px;top:min(0px,calc((100% - 44px) / 2));bottom:min(0px,calc((100% - 44px) / 2))}
+.empty{padding:28px 20px;border:1.5px dashed var(--line);border-radius:var(--r-l);color:var(--mute);text-align:center;background:var(--card)}
+
+/* header: the jacket body with a rib-knit hem */
+.top{background:var(--wool);color:#fff;position:relative}
+.top::after{content:"";display:block;height:16px;background:var(--knit),var(--rib)}
+.top-in{max-width:1180px;margin:0 auto;padding:16px 16px 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 24px}
+.top h1{margin:0 0 12px;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.04em;display:flex;align-items:center;gap:12px;color:#fff}
+.top h1::before{content:"단";display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--wool);font-size:19px;font-weight:700;letter-spacing:0;outline:1.5px dashed rgba(22,37,79,.55);outline-offset:-5px;flex:none;box-shadow:0 2px 4px -1px rgba(0,0,0,.35)}
+.tabs{display:flex;gap:4px}
+.tabs a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:rgba(255,255,255,.74);text-decoration:none;font-weight:500;font-size:15px;border-radius:var(--r) var(--r) 0 0;position:relative;transition:color .18s,background-color .18s}
+.tabs a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.tabs a[aria-current=page]{color:#fff;font-weight:700}
+.tabs a[aria-current=page]::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--gold)}
+
+/* weekday row: five patches on a seam */
+.days{max-width:1180px;margin:0 auto;padding:20px 16px 8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.days::before{content:"";position:absolute;left:calc(16px + 10%);right:calc(16px + 10%);top:41px;border-top:2px dashed color-mix(in srgb,var(--line2) 35%,transparent)}
+.days .chip{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0 0 4px;cursor:pointer;border-radius:var(--r)}
+.days .dn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid color-mix(in srgb,var(--line2) 40%,var(--line));color:var(--ink);font-weight:700;font-size:16px;box-shadow:var(--lift);transition:background-color .2s,color .2s,transform .35s var(--ease),border-color .2s}
+.days .dc{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.days .chip:hover .dn{transform:translateY(-2px);border-color:var(--line2)}
+.days .chip[aria-pressed=true] .dn{background:var(--wool);border-color:var(--wool);color:#fff;outline:1.5px dashed rgba(255,255,255,.5);outline-offset:-6px;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--gold),var(--lift)}
+.days .chip[aria-pressed=true]:focus-visible .dn{outline:none}
+.days .chip[aria-pressed=true] .dc{color:var(--ink);font-weight:700}
+
+/* layout (unchanged) */
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 72px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "input" "result"}
+.hero{grid-area:hero}.input{grid-area:input;display:grid;gap:20px;align-self:start}.result{grid-area:result;margin-top:12px}
+@media(min-width:1000px){
+  .wrap{grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"hero input" "result input";column-gap:40px;row-gap:28px;align-items:start}
+  .input{position:sticky;top:16px}
+}
+
+/* hero: the wool card, stitched seam, rib hem */
+.hero{position:relative;background:var(--knit) bottom/100% 16px no-repeat,var(--rib) bottom/100% 16px no-repeat,radial-gradient(120% 90% at 100% 0,var(--wool-2),transparent 60%),var(--wool);color:#fff;border-radius:var(--r-l);padding:18px 20px 34px;outline:1.5px dashed rgba(255,255,255,.2);outline-offset:-8px;box-shadow:0 18px 40px -22px rgba(18,26,51,.7);overflow:hidden}
+.hk{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:rgba(255,255,255,.78);padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.14)}
+.hk b{color:inherit;font-weight:500}
+.hnav{display:flex;gap:6px}
+.hnav button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;font-size:0;line-height:1;transition:background-color .18s,border-color .18s,transform .25s var(--ease)}
+.hnav button::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center/contain no-repeat}
+.hnav button[data-hero="1"]::before{transform:scaleX(-1)}
+.hnav button:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55)}
+.hnav button:active{transform:scale(.92)}
+.hnav button:disabled{opacity:.3;cursor:default;background:none;transform:none}
+.ht{margin:14px 0 12px;font-size:44px;font-weight:700;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;animation:rise .6s var(--ease) both}
+.ht small{font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--wool);background:var(--gold);padding:1px 10px;border-radius:999px;align-self:center}
+.hs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hs>li{border-radius:12px;background:rgba(255,255,255,.06);animation:rise .6s var(--ease) both}
+.hs>li:nth-child(2){animation-delay:.07s}.hs>li:nth-child(3){animation-delay:.14s}.hs>li:nth-child(4){animation-delay:.21s}
+.hstop{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 12px 8px 10px;border:0;border-radius:12px;background:none;color:#fff;text-align:left;cursor:pointer;transition:background-color .18s}
+button.hstop:hover{background:rgba(255,255,255,.08)}
+.hstop .num{width:34px;height:34px;font-size:15px}
+.hstop .what{display:flex;flex-direction:column;line-height:1.35}
+.hstop b{font-weight:700;font-size:17px}
+.hstop small{font-size:13px;color:rgba(255,255,255,.76)}
+.hstop .go{margin-left:auto;font-size:13px;font-weight:500;color:rgba(255,255,255,.8);white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
+.hnone{padding:14px 12px;color:rgba(255,255,255,.86)}
+.hnext{margin:14px 0 0;font-size:14px;color:rgba(255,255,255,.78)}
+.hnext b{color:#fff}
+.hempty{margin:14px 0 16px;font-size:22px;font-weight:700;line-height:1.4;letter-spacing:-.03em}
+.hdemo{margin:12px 0 0;font-size:13px;color:rgba(255,255,255,.78);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.hdemo .link{color:#fff;font-size:13px}
+.hero .demo{background:#fff;color:var(--wool)}
+@keyframes rise{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* input panels */
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:18px;box-shadow:var(--lift)}
+.tt>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;margin:-6px 0}
+.tt>summary::-webkit-details-marker{display:none}
+.tt>summary .tth{font-size:24px;font-weight:700;line-height:1.3;letter-spacing:-.03em;flex:none}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.tt>summary .sm{flex:1;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.tt>summary::after{content:"수정";flex:none;font-size:14px;font-weight:700;color:var(--acc);padding:7px 14px;border:1.5px solid color-mix(in srgb,var(--acc) 35%,var(--line));border-radius:999px;transition:background-color .18s}
+.tt>summary:hover::after{background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.tt[open]>summary::after{content:"접기"}
+.tt[open]>summary{margin-bottom:6px}
+.tt[open]>summary~*{animation:rise .35s var(--ease) both}
+.src{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.demo,.shot{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 12px;border-radius:var(--r);font-weight:700;text-align:center;line-height:1.3}
+.demo{border:0;background:var(--acc);color:var(--on-acc);cursor:pointer;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--acc) 70%,transparent);transition:transform .25s var(--ease),filter .18s}
+.demo:hover{filter:brightness(1.08)}
+.demo:active{transform:scale(.97)}
+.shot{flex-direction:column;gap:0;border:1.5px dashed var(--line);background:var(--sunk);color:var(--mute);cursor:not-allowed;font-size:14px}
+.shot small{font-weight:500;font-size:13px;white-space:nowrap}
+.priv{grid-column:1/-1;margin:2px 0 0;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.priv svg{width:15px;height:15px;flex:none}
+.cls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;border-bottom:1px dashed var(--line);padding:14px 0}
+.cls .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;grid-column:1/-1}
+.cls .one{grid-template-columns:1fr}
+.cls .miss{font-size:13px;grid-column:1/-1}
+.del{font-size:14px;min-height:44px;min-width:48px;border:0;background:none;color:var(--mute);border-radius:var(--r);cursor:pointer;text-decoration:underline;text-underline-offset:3px;transition:color .18s}
+.del:hover{color:var(--warn)}
+.add{width:100%;min-height:46px;margin-top:14px;border:1.5px dashed color-mix(in srgb,var(--acc) 55%,var(--line));background:transparent;color:var(--acc);border-radius:var(--r);cursor:pointer;font-weight:700;transition:background-color .18s,border-color .18s}
+.add:hover{background:color-mix(in srgb,var(--acc) 7%,transparent);border-style:solid}
+.imp{border:1.5px solid var(--acc);border-radius:var(--r);padding:12px;margin:12px 0 0;background:var(--card)}
+.imp table{font-size:14px}
+.imp .warn{color:var(--warn)}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btns button{flex:1;min-height:44px;border-radius:var(--r);cursor:pointer;font-weight:700;border:1.5px solid var(--acc)}
+.btns .yes{background:var(--acc);color:var(--on-acc)}
+.btns .no{background:transparent;color:var(--acc)}
+.wants h2{margin-bottom:14px}
+.field{display:grid;gap:8px;font-size:14px;font-weight:700;margin-top:22px}
+.field>.sub{font-weight:400}
+
+/* chips: pill buttons */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,transform .25s var(--ease)}
+.chips .chip:hover{border-color:color-mix(in srgb,var(--line2) 60%,var(--line))}
+.chips .chip:active{transform:scale(.96)}
+.chips .chip[aria-pressed=true]{background:var(--wool);border-color:var(--wool);color:#fff;font-weight:700}
+#wantC .chip{display:inline-flex;align-items:center;gap:8px;padding-left:10px}
+#wantC .chip::before{content:"";width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,var(--card));border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));flex:none;transition:background-color .2s,transform .35s var(--ease)}
+#wantC .chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 10%,var(--card));border-color:var(--c);color:var(--ink)}
+#wantC .chip[aria-pressed=true]::before{background:var(--c);border-color:var(--c);outline:1.2px dashed rgba(255,255,255,.75);outline-offset:-5px;transform:rotate(-12deg)}
+[data-want=meal]{--c:var(--c-meal)}[data-want=study]{--c:var(--c-study)}[data-want=cafe]{--c:var(--c-cafe)}[data-want=rest]{--c:var(--c-rest)}[data-want=play]{--c:var(--c-play)}
+.exs .chip{min-height:40px;font-size:14px;border-style:dashed;text-align:left;line-height:1.35;padding:8px 14px;border-radius:var(--r)}
+
+/* request box */
+.fhead{display:flex;align-items:center;gap:6px}
+.req{display:flex;gap:6px}
+.req input{flex:1}
+.req button{min-height:44px;padding:0 18px;border:0;border-radius:var(--r);background:var(--acc);color:var(--on-acc);font-weight:700;cursor:pointer;flex:none;transition:filter .18s,transform .25s var(--ease)}
+.req button:hover{filter:brightness(1.08)}
+.req button:active{transform:scale(.96)}
+.req button:disabled{opacity:.6;cursor:progress}
+.reqmsg{margin:0;font-size:14px;font-weight:400;color:var(--warn)}
+.reqmsg.wait{color:var(--mute)}
+.reqmsg:empty{display:none}
+.reqmsg.ai{color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.reqmsg .miss{display:block;color:var(--warn);margin-top:4px}
+.reqmsg .link{margin-left:2px;min-height:28px;padding:0}
+.reqmsg.busy::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px;animation:aipulse 1s ease-in-out infinite}
+@keyframes aipulse{50%{opacity:.25;transform:scale(.7)}}
+.reqlist{list-style:none;margin:0;padding:0;font-size:14px;font-weight:400}
+.reqlist li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.reqlist li>span{flex:1}
+.reqlist .sub{display:block}
+
+/* tags + chenille patches */
+.tag{display:inline-block;font-size:12px;font-weight:700;line-height:1.6;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--acc)) 13%,var(--card));color:color-mix(in srgb,var(--c,var(--acc)) 70%,var(--ink));white-space:nowrap;vertical-align:1px}
+.tag.ai{background:var(--acc);color:var(--on-acc)}
+.num{position:relative;display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:var(--c,var(--acc));color:var(--on-c);outline:1.2px dashed rgba(255,255,255,.72);outline-offset:-4px;box-shadow:0 2px 4px -1px rgba(0,0,0,.28),0 3px 8px -3px color-mix(in srgb,var(--c,var(--acc)) 70%,transparent);font-size:13px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;animation:stitch .42s var(--ease) both}
+button.num{cursor:pointer;transition:transform .3s var(--ease)}
+button.num::after{content:"";position:absolute;inset:-8px}
+button.num:hover{transform:scale(1.12) rotate(-6deg)}
+button.num:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@keyframes stitch{from{transform:scale(.6);outline-color:transparent}}
+
+/* result */
+.rh{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:14px}
+.stats{margin:0;display:flex;flex-wrap:wrap;gap:6px;color:var(--mute);font-size:14px}
+.stats span{padding:2px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.stats b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.mapbox{margin:0 0 32px}
+.fig{position:relative;aspect-ratio:2576/1481;background:#e6edf6;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line);box-shadow:var(--lift)}
+@media(max-width:700px){.fig{aspect-ratio:4/3}}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text.lbl{paint-order:stroke;stroke:#fff;stroke-width:14px}
+.mapbox figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+/* 지도 마커도 같은 패치: 활동 색 원 + 흰 숫자 (지도 사진은 다크 모드에서도 밝아요) */
+.mk{cursor:pointer;outline:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.mk .dm{fill:var(--c);stroke:#fff;vector-effect:non-scaling-stroke;stroke-width:2px;stroke-dasharray:3px 2.5px}
+.mk .tn{fill:#fff;stroke:none}
+.mk .ring{fill:none;stroke:var(--gold);opacity:0;transition:opacity .2s}
+.mk.on .ring,.mk:focus-visible .ring{opacity:1}
+.mk.on .ring{transform-box:fill-box;transform-origin:center;animation:ring 1.2s var(--ease) 2}
+@keyframes ring{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* timeline: a sleeve stripe with patches sewn on */
+.tl{list-style:none;margin:0;padding:6px 14px 6px 6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--lift)}
+.tl>li{display:grid;grid-template-columns:52px 24px minmax(0,1fr);column-gap:10px;--c:var(--c-class)}
+.tm{font-size:15px;font-weight:700;text-align:right;padding-top:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tm.s{font-weight:500;font-size:14px;color:var(--mute)}
+.rail{position:relative;display:flex;justify-content:center}
+.rail::before{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--c)}
+.tl>li:first-child .rail::before{top:14px;border-radius:6px 6px 0 0}
+.tl>li:last-child .rail::before{bottom:calc(100% - 26px);border-radius:0 0 6px 6px}
+.dot{position:relative;margin-top:14px;width:18px;height:18px;border-radius:50%;background:var(--card);border:4px solid var(--c)}
+.tl>li.cl .dot{width:24px;height:24px;margin-top:11px;border:0;background:var(--c);outline:1.2px dashed rgba(255,255,255,.7);outline-offset:-4px}
+.tl>li.mv .rail::before{width:0;background:none;border-left:3px dotted var(--c-move)}
+.tl>li.mv .dot{width:10px;height:10px;border-width:2px;border-color:var(--c-move);margin-top:18px}
+.card{padding:11px 10px 15px;border-bottom:1px dashed var(--line);border-radius:12px;transition:background-color .3s}
+.tl>li:last-child .card{border-bottom:0}
+.card .hd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.card strong{display:block;font-size:16px;font-weight:700;line-height:1.45}
+.card .hd strong{display:inline}
+.card .sub{display:block}
+.tl>li.mv .card{padding-block:6px 9px}
+.tl>li.mv .card strong{font-size:13px;font-weight:500;color:var(--mute)}
+.tl>li.mv .tag{background:none;color:var(--mute);padding:0}
+.tl>li.on .card{background:color-mix(in srgb,var(--c) 11%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 40%,transparent)}
+.tl>li.gh{display:block!important}
+.gaphead{margin:6px 0 0 66px;padding:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.gaphead::before{content:"";width:14px;height:14px;border-radius:50%;border:3px solid var(--line2);background:var(--card);flex:none}
+.gaphead .link{font-size:13px;min-height:28px;padding:0 4px;font-weight:500}
+@media(min-width:700px){
+  .tl .card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:start}
+  .tl .card>*{grid-column:1}
+  .tl .card>.kmap,.tl .card>.link{grid-column:2;grid-row:1/span 3;align-self:center;margin-top:0}
+}
+.kmap{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;padding:0 16px 0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;align-self:flex-start;transition:border-color .18s,background-color .18s}
+.kmap::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.4'/%3E%3C/svg%3E") center/contain no-repeat;flex:none}
+.kmap:hover{border-color:var(--ink);background:var(--sunk)}
+
+/* place cards */
+.places{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:stretch}
+.spot{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--lift)}
+.spot .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sunk)}
+.spot .ph.none{aspect-ratio:auto;height:84px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:13px;background:var(--sunk);border-bottom:1.5px dashed var(--line)}
+.spot .ph.none svg{width:18px;height:18px}
+.spot .bd{flex:1;padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.spot .bd>.kmap{margin-top:auto}
+.spot .hd{display:flex;align-items:flex-start;gap:8px}
+.spot .nums{display:flex;gap:4px;flex:none;padding-top:1px}
+.spot h4{margin:0;flex:1;font-size:17px;font-weight:700;line-height:1.35;letter-spacing:-.025em}
+.vb{flex:none;font-size:12px;font-weight:700;line-height:1.6;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.vb.ok{background:color-mix(in srgb,var(--c-rest) 14%,var(--card));color:color-mix(in srgb,var(--c-rest) 72%,var(--ink))}
+.vb.no{background:var(--sunk);color:var(--mute)}
+.guide{margin:0;font-size:20px;font-weight:700;line-height:1.4;letter-spacing:-.03em}
+.guide small{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--mute);margin-bottom:2px}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.facts li{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:4px 12px 4px 10px;border-radius:999px;background:var(--sunk)}
+.facts svg{width:16px;height:16px;flex:none}
+.facts .unk{color:var(--mute)}
+.spot.lite{background:var(--card)}
+.spot.lite .bd{gap:8px}
+.spot dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:14px}
+.spot dt{color:var(--mute)}
+.spot dd{margin:0}
+
+/* 학식 추천 */
+.wrap.food{grid-template-areas:none}
+@media(min-width:1000px){.wrap.food{grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:none}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:18px;align-self:start;box-shadow:var(--lift)}
+.panel h3{margin-top:28px}
+.panel .field{font-weight:700}
+.rangev{color:var(--acc);font-weight:700;margin-left:6px;font-variant-numeric:tabular-nums}
+.ctx{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 18px;color:var(--mute);font-size:14px;align-items:center}
+.ctx b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ctx .tag{--c:var(--c-meal)}
+.picks{display:flex;flex-direction:column;gap:10px}
+.ticket{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--lift)}
+.ticket .rk{display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1;width:32px;height:32px;border-radius:50%;background:var(--c-meal);color:#fff;outline:1.2px dashed rgba(255,255,255,.72);outline-offset:-4px;flex:none;font-variant-numeric:tabular-nums}
+.ticket .tx{flex:1 1 calc(100% - 160px);display:flex;flex-direction:column;gap:2px}
+.ticket .nm{font-weight:700;font-size:16px;line-height:1.35}
+.ticket .br,.ticket .memo{font-size:13px;color:var(--mute)}
+.why{font-size:13px;color:var(--mute);list-style:none;padding:0;margin:2px 0 0;display:flex;flex-wrap:wrap;gap:0 10px}
+.why li::before{content:"· "}
+.price{font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.eat{min-height:44px;padding:0 16px;background:var(--card);color:var(--acc);border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;flex:none;transition:background-color .18s,transform .25s var(--ease)}
+.ticket .eat{margin-left:46px}
+.eat:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.eat:active{transform:scale(.96)}
+.ticket.first{background:var(--wool);border-color:var(--wool);color:#fff;outline:1.5px dashed rgba(255,255,255,.2);outline-offset:-7px}
+.ticket.first .nm{font-size:20px}
+.ticket.first .br,.ticket.first .memo,.ticket.first .why{color:rgba(255,255,255,.78)}
+.ticket.first .rk{background:var(--gold);color:var(--wool);outline-color:rgba(22,37,79,.55)}
+.ticket.first .eat{background:var(--gold);border-color:var(--gold);color:var(--wool)}
+.ticket.first .eat:hover{filter:brightness(1.06)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:var(--r-l);overflow:hidden}
+.scroll{border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--lift)}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--acc) 4%,var(--card))}
+thead th{background:var(--sunk);border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.hist{list-style:none;padding:0;margin:0;font-size:14px}
+.hist li{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.dual{position:relative;height:32px}
+.dual::before{content:"";position:absolute;left:11px;right:11px;top:13px;height:6px;border-radius:6px;background:var(--sunk)}
+.dual::after{content:"";position:absolute;top:13px;height:6px;border-radius:6px;background:var(--acc);left:calc(11px + (100% - 22px) * var(--a,0));right:calc(11px + (100% - 22px) * (1 - var(--b,1)))}
+.dual input[type=range]{position:absolute;inset:0;width:100%;height:32px;min-height:0;margin:0;padding:0;border:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;z-index:1}
+.dual input[type=range]::-webkit-slider-runnable-track{height:32px;background:none}
+.dual input[type=range]::-moz-range-track{background:none}
+.dual input[type=range]::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:26px;height:26px;margin-top:3px;border-radius:50%;background:var(--card);border:6px solid var(--acc);box-shadow:0 2px 6px rgba(18,26,51,.25);cursor:grab}
+.dual input[type=range]::-moz-range-thumb{pointer-events:auto;width:14px;height:14px;border-radius:50%;background:var(--card);border:6px solid var(--acc);box-shadow:0 2px 6px rgba(18,26,51,.25);cursor:grab}
+.dual input[type=range]:focus-visible{outline:none;box-shadow:none}
+.dual input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--focus)}
+.dual input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--focus)}
+.dual:focus-within{outline:3px solid var(--focus);outline-offset:4px;border-radius:var(--r)}
+
+@media(max-width:600px){
+  .ht{font-size:38px}
+  .top h1{font-size:26px}
+  .top h1::before{width:36px;height:36px;font-size:17px}
+  h2,.tt>summary .tth{font-size:22px}
+  table{font-size:14px}
+  .tl{padding-right:8px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .stack tbody tr:last-child{border-bottom:0}
+  .stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0;text-align:left}
+  .stack td::before{content:attr(data-l);color:var(--mute)}
+  .ticket .memo,.ticket .why{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>
+/* 청동과 사파이어 (bronze & sapphire), restyle layer
+   STAGE   black, with a hairline that runs bronze into sapphire
+   BRONZE  --gold is now polished bronze; still reserved for "now / selected"
+   SAPPHIRE --acc; links, buttons, focus
+   TYPE    Noto Serif KR for headings, IBM Plex Sans KR for everything else, Italiana for Latin accents */
+:root{--display:"Noto Serif KR","IBM Plex Sans KR",serif;--latin:"Italiana","Noto Serif KR",serif;--stage:#0b0908;--stage-ink:#f3ead9;--sapphire:#3c6fd6;--bronze-ink:#140f0a;--map-dim:1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--map-dim:.86}}
+:root[data-theme=dark]{--map-dim:.86}
+h2,h3,.top h1,.guide{font-family:var(--display);letter-spacing:-.02em}
+.tt>summary .tth{font-family:var(--display);letter-spacing:-.02em}
+
+/* header: a strip of the stage, with a bronze-to-sapphire hairline instead of the rib-knit hem */
+.top{background:var(--stage);color:var(--stage-ink)}
+.top::after{height:1px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--sapphire) 82%,transparent)}
+.top h1{color:var(--stage-ink)}
+.top h1::before{background:radial-gradient(circle at 34% 28%,#f2cf9f,#c08347 55%,#7a4a22);color:var(--bronze-ink);outline:1px solid rgba(20,15,10,.45);outline-offset:-4px;font-family:var(--display)}
+.tabs a{color:rgba(243,234,217,.72)}
+.tabs a:hover{color:var(--stage-ink);background:rgba(243,234,217,.06)}
+.tabs a[aria-current=page]{color:var(--stage-ink)}
+.tabs a[aria-current=page]::after{height:2px;border-radius:2px 2px 0 0}
+
+/* weekday row */
+.days::before{border-top:1px solid color-mix(in srgb,var(--line2) 22%,transparent)}
+.days .chip[aria-pressed=true] .dn{outline:1px solid rgba(255,255,255,.35);outline-offset:-6px}
+
+/* hero: a cast plate with a bronze glow and a sapphire undertone */
+.hero{background:radial-gradient(120% 90% at 100% 0,rgba(214,160,102,.24),transparent 58%),radial-gradient(90% 80% at 0 100%,rgba(60,111,214,.2),transparent 62%),var(--stage);color:var(--stage-ink);padding-bottom:22px;outline:1px solid rgba(214,160,102,.3);outline-offset:-1px;box-shadow:0 26px 50px -28px rgba(0,0,0,.85)}
+.ht{font-family:var(--font)}
+.ht small{color:var(--bronze-ink)}
+.hero .demo{background:var(--stage-ink);color:var(--bronze-ink)}
+.hstop .go{border-color:rgba(214,160,102,.4)}
+
+/* patches become cast medallions: a solid hairline ring instead of stitching */
+.num,.tl>li.cl .dot,.ticket .rk{outline-style:solid;outline-width:1px;outline-color:rgba(255,255,255,.5)}
+#wantC .chip[aria-pressed=true]::before{outline-style:solid;outline-width:1px}
+.mk .dm{stroke-dasharray:none}
+.empty{border-style:solid}
+.add{border-style:solid;border-width:1px}
+.add:hover{border-width:1px}
+.shot{border-style:solid;border-width:1px}
+.exs .chip{border-style:solid;border-width:1px}
+.gaphead::before{border-width:2px;border-color:var(--gold)}
+.chips .chip[aria-pressed=true]{border-color:var(--gold)}
+
+/* map: the photo stays light, set in a dark mat so it doesn't glare */
+.fig{border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:#e9e6df}
+.fig>svg{filter:brightness(var(--map-dim))}
+.mapcredit{margin:4px 0 0;font-size:12px;color:var(--mute);opacity:.75;text-align:right}
+.fig::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px color-mix(in srgb,var(--gold) 30%,transparent),inset 0 0 36px rgba(0,0,0,.22)}
+
+/* 학식: the top pick is the cast plate */
+.ticket.first{background:radial-gradient(110% 120% at 100% 0,rgba(214,160,102,.22),transparent 60%),var(--stage);border-color:var(--stage);color:var(--stage-ink);outline:1px solid rgba(214,160,102,.3);outline-offset:-1px}
+.ticket.first .rk{color:var(--bronze-ink);outline-color:rgba(20,15,10,.45)}
+.ticket.first .eat{color:var(--bronze-ink)}
+
+/* ── 3D intro ───────────────────────────────────────────── */
+.intro{position:relative;height:280vh;background:#000;color:var(--stage-ink);isolation:isolate;overflow-x:clip}
+@media(max-width:700px){.intro{height:240vh}}
+.intro-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.intro-bg{position:absolute;inset:0;background:radial-gradient(55% 45% at 64% 46%,rgba(176,112,58,.32),transparent 70%),radial-gradient(70% 60% at 15% 105%,rgba(40,80,160,.32),transparent 70%),#000}
+.intro-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
+.intro.gl-on .intro-gl{opacity:1}
+.intro-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 40%;display:none;mix-blend-mode:lighten}
+@media(max-aspect-ratio:3/4){.intro-still{top:8%;height:60%;object-position:72% 50%}}
+.intro.static .intro-still{display:block}
+.intro.static .intro-gl{display:none}
+.intro-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none;z-index:1}
+.igrid{position:absolute;inset:0 clamp(16px,3vw,40px);display:flex;justify-content:space-between;pointer-events:none;z-index:1}
+.igrid span{position:relative;width:1px;height:100%;background:rgba(255,255,255,.1)}
+.igrid span:nth-child(3){margin-top:64px;height:calc(100% - 64px)}
+.igrid b{position:absolute;left:50%;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.34);transform:translate(-50%,-50%)}
+.ihline{position:absolute;left:0;right:0;top:64px;height:1px;background:rgba(255,255,255,.1);z-index:1;pointer-events:none}
+@media(max-width:700px){.igrid span:nth-child(2),.igrid span:nth-child(4){display:none}}
+@media(max-width:420px){.ibrand{font-size:13px;letter-spacing:.18em}.iskip{padding:0 16px}}
+.ihead{position:absolute;top:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(20px,4vw,60px);z-index:3}
+.ibrand{font:400 15px/1 var(--latin);letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
+.iskip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--stage-ink);color:var(--bronze-ink);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:background-color .2s,transform .3s var(--ease)}
+.iskip:hover{background:#fff;transform:translateY(1px)}
+.iskip:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.idash{position:absolute;right:clamp(16px,3vw,40px);top:50%;transform:translate(50%,-50%);display:flex;flex-direction:column;gap:12px;z-index:2;pointer-events:none}
+.idash span{width:2px;height:40px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
+.idash i{display:block;width:100%;height:100%;background:var(--stage-ink);transform:scaleY(0);transform-origin:top}
+.islide{position:absolute;left:clamp(20px,6vw,96px);right:clamp(20px,6vw,96px);bottom:11%;max-width:min(620px,100%);z-index:2;pointer-events:none;text-shadow:0 2px 28px rgba(0,0,0,.55)}
+.ikick{margin:0 0 16px;font:400 15px/1 var(--latin);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .8s cubic-bezier(.25,1,.5,1)}
+.ititle{margin:0 0 20px;font-family:var(--display);font-weight:700;font-size:clamp(42px,8vw,108px);line-height:1.08;letter-spacing:-.03em;color:#fff6ed;text-wrap:balance}
+.ititle .ch{display:inline-block;opacity:0;transform:translateY(50px);filter:blur(12px);transition:opacity .8s cubic-bezier(.25,1,.5,1),transform .8s cubic-bezier(.25,1,.5,1),filter .8s cubic-bezier(.25,1,.5,1)}
+.idesc{margin:0;max-width:34ch;font-size:clamp(15px,1.25vw,17px);line-height:1.75;color:#ddd3c4;opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.25,1,.5,1) .4s,transform .8s cubic-bezier(.25,1,.5,1) .4s}
+.islide.on .ch{opacity:1;transform:none;filter:none}
+.islide.on .ikick,.islide.on .idesc{opacity:1;transform:none}
+.ihint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:400 12px/1 var(--latin);letter-spacing:.4em;text-transform:uppercase;color:rgba(243,234,217,.55);z-index:2;pointer-events:none;transition:opacity .6s}
+.intro.past .ihint{opacity:0}
+#app{display:block;height:0;outline:none}
+</style>
+
+
+<!-- 3D intro (added). Slide copy approved 2026-12-03. -->
+<section class="intro" id="intro" aria-label="소개">
+  <div class="intro-stage">
+    <div class="intro-bg" aria-hidden="true"></div>
+    <canvas class="intro-gl" aria-hidden="true"></canvas>
+    <img class="intro-still" src="assets/bear.png" alt="" onerror="this.remove()">
+    <div class="ihline" aria-hidden="true"></div>
+    <div class="igrid" aria-hidden="true"><span><b></b><b></b></span><span><b></b><b></b></span><span><b></b><b></b></span><span><b></b><b></b></span><span><b></b><b></b></span></div>
+    <div class="idash" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    <div class="ihead"><span class="ibrand" lang="en">Dankook · Jukjeon</span><a class="iskip" href="#app">바로 시작하기 ↓</a></div>
+    <div class="islide on"><p class="ikick" lang="en">01 — Gap Time</p><p class="ititle">공강,<br>뭐 하지?</p><p class="idesc">수업과 수업 사이 비는 시간. 죽전캠퍼스에서 무엇을 할지 같이 짜 드려요.</p></div>
+    <div class="islide r"><p class="ikick" lang="en">02 — Route</p><p class="ititle">시간표만<br>넣으면</p><p class="idesc">공강마다 들를 곳을 순서대로 골라, 캠퍼스 지도 위에 번호로 이어 드려요.</p></div>
+    <div class="islide"><p class="ikick" lang="en">03 — Cafeteria</p><p class="ititle">지금 먹기<br>좋은 학식</p><p class="idesc">가격, 시간, 끌리는 맛에 맞춰 학식과 학교 앞 식당을 골라요. 최근 먹은 메뉴는 순위를 내려 겹치지 않게 해요.</p></div>
+    <div class="islide r"><p class="ikick" lang="en">04 — Campus</p><p class="ititle">공부부터<br>코노까지</p><p class="idesc">공부할 곳, 카페, 쉴 곳, PC방과 코노까지. 공강 길이에 맞는 곳을 찾아 드려요.</p></div>
+    <span class="ihint" aria-hidden="true">Scroll</span>
+  </div>
+</section>
+<span id="app" tabindex="-1"></span>
+
+<header class="top"><div class="top-in">
+  <h1>단국 공강 루틴</h1>
+  <nav class="tabs" aria-label="화면 전환"><a href="#routine" id="tabR">공강 루틴</a><a href="#food" id="tabF">학식 추천</a></nav>
+</div></header>
+
+<div id="viewR">
+  <div class="days" id="days" role="group" aria-label="요일 선택"></div>
+  <main class="wrap">
+    <section class="hero" id="hero" aria-label="다음 공강"></section>
+    <p class="sr" id="heroLive" aria-live="polite" aria-atomic="true"></p>
+
+    <div class="input">
+      <h2 class="sr" id="ttH">내 시간표</h2>
+      <details class="box tt" id="ttBox">
+        <summary><span class="tth">내 시간표</span><span class="sm" id="ttSum"></span></summary>
+        <div class="src">
+          <button class="demo" id="demo" type="button">예시로 보기</button>
+          <button class="shot" type="button" disabled aria-describedby="priv">에타 캡처로 불러오기 <small>(준비 중)</small></button>
+          <p class="priv" id="priv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>사진은 읽은 즉시 삭제돼요</p>
+        </div>
+        <div id="imp" aria-live="polite"></div>
+        <div id="list"></div>
+        <button class="add" id="add" type="button">수업 추가</button>
+      </details>
+
+      <section class="box wants" aria-labelledby="wantH">
+        <h2 id="wantH">공강에 하고 싶은 것</h2>
+        <div class="chips" id="wantC" role="group" aria-labelledby="wantH"></div>
+        <div class="field"><span class="fhead">직접 넣을 일정 <span class="tag ai" id="aiTag" hidden>AI</span></span>
+          <form class="req" id="reqF"><input id="reqI" autocomplete="off" placeholder="예: 첫 번째와 두 번째 수업 사이에 학식" aria-label="직접 넣을 일정"><button type="submit">넣기</button></form>
+          <div class="chips exs" id="exC" hidden></div>
+          <span class="sub" id="reqHelp">공강 순서나 시간을 함께 쓰면 거기에 맞춰 넣어요. 여러 개를 한 문장에 써도 돼요.</span>
+          <p class="reqmsg" id="reqMsg" role="status"></p>
+          <ul class="reqlist" id="reqL"></ul>
+        </div>
+        <p class="note">점심은 학식 추천 탭의 가격, 장소, 입맛 설정을 그대로 써요. 공강이 길면 학교 앞 식당도 추천해요.</p>
+      </section>
+    </div>
+
+    <section class="result" aria-labelledby="routeTitle">
+      <div class="rh"><h2 id="routeTitle">오늘의 루트</h2><p class="stats" id="stats"></p></div>
+      <figure class="mapbox"><div class="fig" id="map"></div><figcaption>들르는 순서대로 번호를 붙였어요. 번호를 누르면 일정과 지도가 서로 연결돼요. 선은 캠퍼스 길을 따라 그린 대략적인 경로예요. 실측 도보 경로는 준비 중이에요.</figcaption><p class="mapcredit">지도 © NAVER Corp.</p></figure>
+      <ol class="tl" id="tl"></ol>
+      <h3>들르는 곳 안내</h3>
+      <div class="places" id="places"></div>
+    </section>
+  </main>
+</div>
+
+<div id="viewF" hidden>
+  <main class="wrap food">
+    <section aria-live="polite">
+      <h2>지금 먹기 좋은 학식</h2>
+      <div class="ctx" id="ctx"></div>
+      <div class="picks" id="picks"></div>
+      <h3>추천 후보 전체</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>메뉴</th><th>가게</th><th>위치</th><th>가격 (✓ 메뉴판 확인)</th></tr></thead><tbody id="menuT"></tbody></table></div>
+      <h3>1847마이샐러드 메뉴</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>메뉴</th><th>종류</th><th>가격</th></tr></thead><tbody id="cafeT"></tbody></table></div>
+      <p class="note">가격은 2026년 11월 매장 메뉴판 기준이에요. 학교 앞 식당의 이동 시간은 혜당관에서 다녀오는 데 걷는 시간이에요.</p>
+    </section>
+    <aside class="panel">
+      <h2>내 조건</h2>
+      <div class="field"><span>가격 <b id="budgetV" class="rangev"></b></span>
+        <div class="dual" id="dual"><input type="range" id="budgetMin" min="3000" max="18000" step="500" value="3000" aria-label="최소 가격"><input type="range" id="budget" min="3000" max="18000" step="500" value="10000" aria-label="최대 가격"></div>
+        <span class="sub">양쪽 동그라미를 움직여 최소·최대 가격을 정해요</span>
+      </div>
+      <div class="field">어디서 먹을까
+        <div class="chips" id="whereC"></div>
+      </div>
+      <div class="field">밥 먹을 시간 (오가는 시간 포함)
+        <div class="chips" id="timeC"></div>
+      </div>
+      <div class="field">끌리는 맛 (여러 개)
+        <div class="chips" id="tasteC"></div>
+      </div>
+      <div class="field">음식 종류 (여러 개)
+        <div class="chips" id="kindC"></div>
+      </div>
+      <div class="field">학식당 (고르면 그 가게만 추천)
+        <div class="chips" id="storeC"></div>
+      </div>
+      <h3>최근 먹은 것</h3>
+      <ul class="hist" id="hist"></ul>
+      <button class="link" id="clearH" type="button">기록 지우기</button>
+      <p class="note">최근 먹은 브랜드는 순위가 내려가서 메뉴가 겹치지 않아요.</p>
+    </aside>
+  </main>
+</div>
+<script>
+{
+const BLD = ['상경관','인문관','사범관','사회과학관','법학관','범정관','혜당관','퇴계기념중앙도서관','국제관','제1공학관','제2공학관','제3공학관','소프트웨어ICT관','미디어센터','미술관','난파음악관','체육관'];
+const ZONE = {'정문':'G','혜당관':'A','퇴계기념중앙도서관':'A','범정관':'A','법학관':'A','상경관':'B','인문관':'B','사범관':'B','사회과학관':'B','제1공학관':'C','제2공학관':'C','제3공학관':'C','소프트웨어ICT관':'C','미디어센터':'C','국제관':'D','미술관':'D','난파음악관':'D','체육관':'D'};
+const ZW = {AA:3,BB:3,CC:3,DD:3,GG:1,AB:6,AC:9,AD:8,BC:10,BD:11,CD:12,AG:8,BG:10,CG:12,DG:9};
+const STORE = {'혜당관':'혜당관 2층','상경관':'상경관 2층','제2공학관':'제2공학관 1층','퇴계기념중앙도서관':'도서관 2층','국제관':'국제관 2층','난파음악관':'난파음악관 지하 1층','미술관':'미술관 2층','법학관':'법학관 1층','사회과학관':'사회과학관 지하 1층','소프트웨어ICT관':'소프트웨어ICT관 1층'};
+const MENU = [
+  {n:'제육덮밥',b:'바비든든',c:'덮밥',p:3900,m:5,t:['매운','든든','빨리'],v:1},
+  {n:'제육덮밥(킹)',b:'바비든든',c:'덮밥',p:5900,m:5,t:['매운','든든'],v:1},
+  {n:'고기든든',b:'바비든든',c:'덮밥',p:3900,m:5,t:['든든','빨리'],v:1},
+  {n:'고기든든(킹)',b:'바비든든',c:'덮밥',p:5900,m:5,t:['든든'],v:1},
+  {n:'춘천닭갈비덮밥(킹)',b:'바비든든',c:'덮밥',p:5900,m:6,t:['매운','든든'],v:1},
+  {n:'치킨마요덮밥(라지)',b:'바비든든',c:'덮밥',p:4900,m:5,t:['든든','빨리'],v:1},
+  {n:'햄볶음김치덮밥',b:'바비든든',c:'덮밥',p:4900,m:6,t:['매운','든든'],v:1},
+  {n:'참치마요덮밥(라지)',b:'바비든든',c:'덮밥',p:4900,m:5,t:['가볍게','빨리'],v:1},
+  {n:'스팸마요덮밥(라지)',b:'바비든든',c:'덮밥',p:4900,m:5,t:['든든','빨리'],v:1},
+  {n:'장어덮밥',b:'바비든든',c:'덮밥',p:8900,m:7,t:['든든'],v:1},
+  {n:'포포쌀국수(고기없음)',b:'포포420',c:'쌀국수',p:4900,m:5,t:['국물','가볍게','빨리'],v:1},
+  {n:'냉쌀국수',b:'포포420',c:'쌀국수',p:5500,m:5,t:['가볍게','빨리'],v:1},
+  {n:'비빔쌀국수',b:'포포420',c:'쌀국수',p:5500,m:5,t:['매운','가볍게','빨리'],v:1},
+  {n:'물비빔쌀국수',b:'포포420',c:'쌀국수',p:5900,m:5,t:['매운','가볍게'],v:1},
+  {n:'포포쌀국수 특(고기없음)',b:'포포420',c:'쌀국수',p:5900,m:5,t:['국물','가볍게'],v:1},
+  {n:'우삼겹쌀국수',b:'포포420',c:'쌀국수',p:5900,m:6,t:['국물','든든'],v:1},
+  {n:'마라쌀국수(고기없음)',b:'포포420',c:'쌀국수',p:6300,m:6,t:['국물','매운'],v:1},
+  {n:'마라우삼겹쌀국수',b:'포포420',c:'쌀국수',p:6500,m:6,t:['국물','매운','든든'],v:1},
+  {n:'분짜',b:'포포420',c:'베트남',p:6900,m:7,t:['든든'],v:1},
+  {n:'얼큰해산물쌀국수',b:'포포420',c:'쌀국수',p:7500,m:7,t:['국물','매운','든든'],v:1},
+  {n:'우삼겹쌀국수 특',b:'포포420',c:'쌀국수',p:7900,m:6,t:['국물','든든'],v:1},
+  {n:'냉쌀국수+직화구이',b:'포포420',c:'쌀국수',p:8400,m:8,t:['든든'],v:1},
+  {n:'비빔쌀국수+직화구이',b:'포포420',c:'쌀국수',p:8400,m:8,t:['매운','든든'],v:1},
+  {n:'마라우삼겹쌀국수 특',b:'포포420',c:'쌀국수',p:8500,m:6,t:['국물','매운','든든'],v:1},
+  {n:'물비빔쌀국수+직화구이',b:'포포420',c:'쌀국수',p:8800,m:8,t:['매운','든든'],v:1},
+  {n:'순두부찌개(밥포함)',b:'값찌개',c:'찌개',p:6000,m:7,t:['국물','매운','든든'],v:1},
+  {n:'된장찌개(밥포함)',b:'값찌개',c:'찌개',p:6000,m:7,t:['국물','든든'],v:1},
+  {n:'바지락순두부(밥포함)',b:'값찌개',c:'찌개',p:6200,m:7,t:['국물','든든'],v:1},
+  {n:'참치김치찌개(밥포함)',b:'값찌개',c:'찌개',p:6500,m:7,t:['국물','매운','든든'],v:1},
+  {n:'돼지김치찌개(밥포함)',b:'값찌개',c:'찌개',p:6500,m:7,t:['국물','매운','든든'],v:1},
+  {n:'스팸김치찌개(밥포함)',b:'값찌개',c:'찌개',p:6500,m:7,t:['국물','매운','든든'],v:1},
+  {n:'우삼겹순두부(밥포함)',b:'값찌개',c:'찌개',p:6900,m:7,t:['국물','든든'],v:1},
+  {n:'스팸순두부(밥포함)',b:'값찌개',c:'찌개',p:6900,m:7,t:['국물','든든'],v:1},
+  {n:'닭곰탕(밥 포함)',b:'51장국밥',c:'국밥',p:5500,m:5,t:['국물','든든','빨리'],v:1},
+  {n:'얼큰닭곰탕',b:'51장국밥',c:'국밥',p:6500,m:5,t:['국물','매운','든든'],v:1},
+  {n:'순대만국밥',b:'51장국밥',c:'국밥',p:6500,m:5,t:['국물','든든','빨리'],v:1},
+  {n:'고기만국밥',b:'51장국밥',c:'국밥',p:6500,m:5,t:['국물','든든','빨리'],v:1},
+  {n:'얼큰순대국밥',b:'51장국밥',c:'국밥',p:7500,m:5,t:['국물','매운','든든'],v:1},
+  {n:'얼큰고기만국밥',b:'51장국밥',c:'국밥',p:7500,m:5,t:['국물','매운','든든'],v:1},
+  {n:'광주 크림순대국밥',b:'51장국밥',c:'국밥',p:8400,m:6,t:['국물','든든'],v:1},
+  {n:'얼큰 광주 크림순대국밥',b:'51장국밥',c:'국밥',p:8900,m:6,t:['국물','매운','든든'],v:1},
+  {n:'닭칼국수',b:'51장국밥',c:'면',p:5900,m:6,t:['국물','가볍게'],v:1},
+  {n:'얼큰닭칼국수',b:'51장국밥',c:'면',p:6900,m:6,t:['국물','매운'],v:1},
+  {n:'물냉면',b:'51장국밥',c:'냉면',p:6500,m:4,t:['가볍게','빨리'],v:1},
+  {n:'비빔냉면',b:'51장국밥',c:'냉면',p:6500,m:4,t:['매운','가볍게','빨리'],v:1},
+  {n:'물비빔냉면',b:'51장국밥',c:'냉면',p:6500,m:4,t:['매운','가볍게','빨리'],v:1},
+  {n:'왕만두 사골칼제비',b:'광뚝',c:'뚝배기',p:7900,m:8,t:['국물','든든'],r:1,v:1},
+  {n:'얼큰 왕만두사골칼제비',b:'광뚝',c:'뚝배기',p:8900,m:8,t:['국물','매운','든든'],v:1},
+  {n:'떡왕만두뚝배기',b:'광뚝',c:'뚝배기',p:7900,m:8,t:['국물','든든'],v:1},
+  {n:'얼큰떡왕만두뚝배기',b:'광뚝',c:'뚝배기',p:8900,m:8,t:['국물','매운','든든'],v:1},
+  {n:'뚝배기알밥',b:'광뚝',c:'뚝배기',p:5900,m:7,t:['든든'],v:1},
+  {n:'콩나물불백',b:'광뚝',c:'한식',p:6500,m:7,t:['든든'],v:1},
+  {n:'간장 불고기',b:'광뚝',c:'한식',p:7900,m:8,t:['든든'],v:1},
+  {n:'매운찜닭',b:'광뚝',c:'한식',p:7900,m:10,t:['매운','든든'],v:1},
+  {n:'폭풍라면(토핑 추가 가능)',b:'폭풍분식',c:'분식',p:3500,m:4,t:['국물','매운','빨리'],v:1},
+  {n:'폭풍김밥',b:'폭풍분식',c:'분식',p:3500,m:3,t:['가볍게','빨리'],v:1},
+  {n:'치즈김밥',b:'폭풍분식',c:'분식',p:3800,m:3,t:['가볍게','빨리'],v:1},
+  {n:'참치김밥',b:'폭풍분식',c:'분식',p:3800,m:3,t:['가볍게','빨리'],v:1},
+  {n:'라죽',b:'폭풍분식',c:'분식',p:4000,m:5,t:['국물','빨리'],v:1},
+  {n:'라볶이',b:'폭풍분식',c:'분식',p:5000,m:6,t:['매운','든든'],v:1},
+  {n:'로제떡볶이',b:'폭풍분식',c:'분식',p:6500,m:7,t:['든든'],v:1},
+  {n:'훈제오리포케',b:'폭풍분식',c:'포케',p:5900,m:4,t:['가볍게'],v:1},
+  {n:'훈제연어포케',b:'폭풍분식',c:'포케',p:5900,m:4,t:['가볍게'],v:1},
+  {n:'닭가슴살포케',b:'폭풍분식',c:'포케',p:5900,m:4,t:['가볍게'],v:1},
+  {n:'데리야끼 닭다리살포케',b:'폭풍분식',c:'포케',p:5900,m:4,t:['가볍게'],v:1},
+  {n:'우동',b:'경성카츠',c:'우동',p:4900,m:5,t:['국물','가볍게','빨리'],v:1},
+  {n:'김치냄비우동',b:'경성카츠',c:'우동',p:5900,m:6,t:['국물','매운'],v:1},
+  {n:'새우튀김 우동',b:'경성카츠',c:'우동',p:6900,m:6,t:['국물','든든'],v:1},
+  {n:'등심돈카츠',b:'경성카츠',c:'돈카츠',p:7500,m:9,t:['든든'],v:1},
+  {n:'고구마치즈돈카츠',b:'경성카츠',c:'돈카츠',p:8300,m:10,t:['든든'],v:1},
+  {n:'샐러드파스타+등심카츠',b:'경성카츠',c:'돈카츠',p:8900,m:10,t:['든든'],v:1},
+  {n:'왕돈카츠',b:'경성카츠',c:'돈카츠',p:8900,m:10,t:['든든'],v:1},
+  {n:'기본카레',b:'비비고고',c:'카레',p:4900,m:4,t:['든든','빨리'],v:1},
+  {n:'오색비빔밥',b:'비비고고',c:'비빔밥',p:6500,m:5,t:['가볍게'],v:1},
+  {n:'불고기카레',b:'비비고고',c:'카레',p:6900,m:5,t:['든든'],v:1},
+  {n:'치킨카레',b:'비비고고',c:'카레',p:6900,m:5,t:['든든'],v:1},
+  {n:'새우카레',b:'비비고고',c:'카레',p:6900,m:5,t:['든든'],v:1},
+  {n:'불고기비빔밥',b:'비비고고',c:'비빔밥',p:7500,m:5,t:['든든'],v:1},
+  {n:'육회비빔밥',b:'비비고고',c:'비빔밥',p:7900,m:5,t:['든든'],v:1},
+  {n:'59오므라이스',b:'도쿄야',c:'오므라이스',p:5900,m:7,t:['든든'],v:1},
+  {n:'도쿄야오므라이스',b:'도쿄야',c:'오므라이스',p:6900,m:7,t:['든든'],v:1},
+  {n:'베이컨크림오므라이스',b:'도쿄야',c:'오므라이스',p:7400,m:8,t:['든든'],v:1},
+  {n:'네기라멘',b:'도쿄야',c:'라멘',p:5900,m:6,t:['국물','가볍게'],v:1},
+  {n:'돈코츠라멘',b:'도쿄야',c:'라멘',p:7400,m:6,t:['국물','든든'],v:1},
+  {n:'쇼유라멘',b:'도쿄야',c:'라멘',p:7400,m:6,t:['국물'],v:1},
+  {n:'카라이돈코츠라멘',b:'도쿄야',c:'라멘',p:7900,m:6,t:['국물','매운','든든'],v:1},
+  {n:'가정식 도쿄함바그',b:'도쿄야',c:'함바그',p:8900,m:10,t:['든든'],v:1},
+  {n:'우아한 크림함바그',b:'도쿄야',c:'함바그',p:8900,m:10,t:['든든'],v:1},
+  {n:'마늘쫑민찌덮밥',b:'가오슝',c:'대만·중식',p:5900,m:5,t:['든든','빨리'],v:1},
+  {n:'자장면',b:'가오슝',c:'대만·중식',p:6400,m:6,t:['든든'],v:1},
+  {n:'마파두부덮밥',b:'가오슝',c:'대만·중식',p:6900,m:5,t:['매운','든든'],v:1},
+  {n:'고추잡채덮밥',b:'가오슝',c:'대만·중식',p:6900,m:6,t:['든든'],v:1},
+  {n:'마파참깨덮밥',b:'가오슝',c:'대만·중식',p:7400,m:5,t:['매운','든든'],v:1},
+  {n:'우육면',b:'가오슝',c:'대만·중식',p:7400,m:6,t:['국물','든든'],v:1},
+  {n:'가오슝 짬뽕',b:'가오슝',c:'대만·중식',p:7400,m:7,t:['국물','매운'],v:1},
+  {n:'마파참깨면',b:'가오슝',c:'대만·중식',p:7900,m:6,t:['매운'],v:1},
+  {n:'대만식고기덮밥',b:'가오슝',c:'대만·중식',p:8400,m:5,t:['든든'],v:1},
+  {n:'갈비튀김덮밥',b:'가오슝',c:'대만·중식',p:8900,m:7,t:['든든'],v:1},
+  {n:'동파육덮밥',b:'가오슝',c:'대만·중식',p:9400,m:6,t:['든든'],v:1},
+  {n:'홍춘짬뽕',b:'홍춘',c:'중식',p:11000,m:10,t:['국물','매운','든든'],o:1,v:1,w:3,off:['화'],open:[[660,1260]],memo:'죽전로168번길 29 · 화요일 휴무 · 면 메뉴는 밥으로 변경 가능'},
+  {n:'삼선짜장',b:'홍춘',c:'중식',p:8000,m:8,t:['든든'],o:1,v:1,w:3,off:['화'],open:[[660,1260]],memo:'죽전로168번길 29 · 화요일 휴무 · 면 메뉴는 밥으로 변경 가능'},
+  {n:'사천간짜장',b:'홍춘',c:'중식',p:10000,m:9,t:['매운','든든'],o:1,v:1,w:3,off:['화'],open:[[660,1260]],memo:'죽전로168번길 29 · 화요일 휴무 · 면 메뉴는 밥으로 변경 가능'},
+  {n:'홍춘나시고랭',b:'홍춘',c:'중식',p:11000,m:9,t:['든든'],o:1,v:1,w:3,off:['화'],open:[[660,1260]],memo:'죽전로168번길 29 · 화요일 휴무 · 면 메뉴는 밥으로 변경 가능'},
+  {n:'잡채밥',b:'홍춘',c:'중식',p:12000,m:9,t:['든든'],o:1,v:1,w:3,off:['화'],open:[[660,1260]],memo:'죽전로168번길 29 · 화요일 휴무 · 면 메뉴는 밥으로 변경 가능'},
+  {n:'고추장삼겹살(보통)',b:'해피덮',c:'덮밥',p:7000,m:6,t:['매운','든든','빨리'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'고추장삼겹살(대)',b:'해피덮',c:'덮밥',p:9000,m:6,t:['매운','든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'고추장삼겹살(특대)',b:'해피덮',c:'덮밥',p:11000,m:6,t:['매운','든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'간장삼겹살(보통)',b:'해피덮',c:'덮밥',p:7000,m:6,t:['든든','빨리'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'간장삼겹살(대)',b:'해피덮',c:'덮밥',p:9000,m:6,t:['든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'간장삼겹살(특대)',b:'해피덮',c:'덮밥',p:11000,m:6,t:['든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'쌈겹덮밥(보통)',b:'해피덮',c:'덮밥',p:7000,m:6,t:['든든','빨리'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'쌈겹덮밥(대)',b:'해피덮',c:'덮밥',p:9000,m:6,t:['든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'오징어삼겹덮밥(보통)',b:'해피덮',c:'덮밥',p:7000,m:6,t:['매운','든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'오징어삼겹덮밥(대)',b:'해피덮',c:'덮밥',p:9000,m:6,t:['매운','든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'연어덮밥(보통)',b:'해피덮',c:'덮밥',p:7500,m:6,t:['든든','빨리'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'연어덮밥(대)',b:'해피덮',c:'덮밥',p:9500,m:6,t:['든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'연어덮밥(특대)',b:'해피덮',c:'덮밥',p:11500,m:6,t:['든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'연어비빔밥(보통)',b:'해피덮',c:'덮밥',p:7500,m:6,t:['가볍게'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'연어비빔밥(대)',b:'해피덮',c:'덮밥',p:9500,m:6,t:['든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'연어조림(보통)',b:'해피덮',c:'덮밥',p:7500,m:6,t:['든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'소불고기덮밥(보통)',b:'해피덮',c:'덮밥',p:8000,m:6,t:['든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'소불고기덮밥(대)',b:'해피덮',c:'덮밥',p:10500,m:6,t:['든든'],o:1,v:1,w:2,open:[[630,1185]],memo:'죽전로168번길 19-2 · 월~토 10:30~20:30'},
+  {n:'호카레',b:'호식당',c:'일식 카레',p:8500,m:6,t:['든든','빨리'],o:1,v:1,w:4,open:[[660,1200]],memo:'죽전로 136 월드프라자 · 월~금 11:00~20:00'},
+  {n:'규동',b:'호식당',c:'일식 덮밥',p:9500,m:6,t:['든든'],o:1,v:1,w:4,open:[[660,1200]],memo:'죽전로 136 월드프라자 · 월~금 11:00~20:00'},
+  {n:'치킨마요덮밥',b:'호식당',c:'일식 덮밥',p:7900,m:6,t:['든든','빨리'],o:1,v:1,w:4,open:[[660,1200]],memo:'죽전로 136 월드프라자 · 월~금 11:00~20:00'},
+  {n:'오리지널 떡볶이 (2인 13,000원 기준 1인분)',b:'빨강파이프',c:'즉석떡볶이',p:6500,m:15,t:['매운','든든'],o:1,v:1,w:5,open:[[600,1190]],memo:'떡볶이+라면+쫄면+야끼만두+계란+오뎅튀김 · 월~금 10:00~20:50 · 2인부터 주문'},
+  {n:'닭 떡볶이 (2인 15,000원 기준 1인분)',b:'빨강파이프',c:'즉석떡볶이',p:7500,m:15,t:['매운','든든'],o:1,v:1,w:5,open:[[600,1190]],memo:'닭+떡볶이+라면+넓은당면+야끼만두+오뎅튀김 · 월~금 10:00~20:50 · 2인부터 주문'},
+  {n:'돈가스 떡볶이 (2인 15,000원 기준 1인분)',b:'빨강파이프',c:'즉석떡볶이',p:7500,m:15,t:['매운','든든'],o:1,v:1,w:5,open:[[600,1190]],memo:'돈가스+떡볶이+라면+쫄면+야끼만두+오뎅튀김 · 월~금 10:00~20:50 · 2인부터 주문'},
+  {n:'냉동삼겹살 떡볶이 (2인 15,000원 기준 1인분)',b:'빨강파이프',c:'즉석떡볶이',p:7500,m:15,t:['매운','든든'],o:1,v:1,w:5,open:[[600,1190]],memo:'냉삼+떡볶이+라면+쫄면+야끼만두+오뎅튀김 · 월~금 10:00~20:50 · 2인부터 주문'},
+  {n:'쌀국수',b:'포후에',c:'베트남',p:9000,m:7,t:['국물','가볍게'],o:1,w:3,open:[[660,900],[1020,1230]],memo:'죽전로168번길 23 · 매일 11:00~21:00, 15:00~17:00 쉬는 시간 · 가격 확인 필요'},
+  {n:'돈카츠(등심카츠)',b:'백소정',c:'일식 돈카츠',p:11500,m:10,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'모짜렐라 치즈카츠(4pcs)',b:'백소정',c:'일식 돈카츠',p:13500,m:10,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'오꼬노미카츠',b:'백소정',c:'일식 돈카츠',p:13500,m:10,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'체다치즈카츠',b:'백소정',c:'일식 돈카츠',p:13500,m:10,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'에비텐모듬카츠',b:'백소정',c:'일식 돈카츠',p:14500,m:11,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'치즈모듬카츠',b:'백소정',c:'일식 돈카츠',p:14500,m:11,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'마제소바',b:'백소정',c:'마제소바',p:10900,m:8,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'카라이(辛) 마제소바',b:'백소정',c:'마제소바',p:11500,m:8,t:['매운','든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'(특)마제소바',b:'백소정',c:'마제소바',p:12900,m:8,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'(특)카라이(辛) 마제소바',b:'백소정',c:'마제소바',p:13500,m:8,t:['매운','든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'마제소바+에비텐(1개)',b:'백소정',c:'마제소바',p:14500,m:10,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'마제소바+돈카츠',b:'백소정',c:'마제소바',p:15900,m:10,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'마제동',b:'백소정',c:'마제동',p:10900,m:8,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'카라이(辛) 마제동',b:'백소정',c:'마제동',p:11500,m:8,t:['매운','든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'(특)마제동',b:'백소정',c:'마제동',p:12900,m:8,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'(특)카라이(辛) 마제동',b:'백소정',c:'마제동',p:13500,m:8,t:['매운','든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'마제동+에비텐(1개)',b:'백소정',c:'마제동',p:14500,m:10,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'마제동+돈카츠',b:'백소정',c:'마제동',p:15900,m:10,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'에비텐어묵우동',b:'백소정',c:'우동',p:10500,m:9,t:['국물'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'카라이(辛) 에비텐어묵우동',b:'백소정',c:'우동',p:10900,m:9,t:['국물','매운'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'에비텐어묵우동+돈카츠',b:'백소정',c:'우동',p:15500,m:11,t:['국물','든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'가츠동',b:'백소정',c:'덮밥',p:11900,m:9,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'에비가츠동(새우튀김 3개)',b:'백소정',c:'덮밥',p:12900,m:9,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'스페셜가츠동',b:'백소정',c:'덮밥',p:13900,m:10,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'키소카레',b:'백소정',c:'일식 카레',p:8900,m:6,t:['든든','빨리'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'키소카레+가라아게',b:'백소정',c:'일식 카레',p:12500,m:9,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'키소카레+에비텐(1개)',b:'백소정',c:'일식 카레',p:12500,m:9,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'키소카레+체다치즈 함바그',b:'백소정',c:'일식 카레',p:12900,m:9,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'키소카레+돈카츠',b:'백소정',c:'일식 카레',p:13900,m:9,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'키마카레',b:'백소정',c:'일식 카레',p:12500,m:7,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'키마카레+에비텐(1개)',b:'백소정',c:'일식 카레',p:15900,m:9,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'},
+  {n:'키마카레+돈카츠',b:'백소정',c:'일식 카레',p:17500,m:9,t:['든든'],o:1,v:1,w:2,open:[[630,1230]],memo:'죽전로 150 단대프라자 · 월~토 10:30~20:30'}
+];
+const CAFE = [
+  {n:'에스프레소',k:'커피',p:2500},{n:'아메리카노',k:'커피',p:2500},{n:'카페라떼',k:'커피',p:3500},{n:'카푸치노',k:'커피',p:3500},
+  {n:'헤이즐넛 카페라떼',k:'커피',p:3900},{n:'바닐라 카페라떼',k:'커피',p:3900},{n:'민트 카페라떼',k:'커피',p:3900},{n:'돌체라떼',k:'커피',p:3900},
+  {n:'카페모카',k:'커피',p:3900},{n:'카라멜 마끼아또',k:'커피',p:3900},{n:'아샷추',k:'커피',p:3500},
+  {n:'복숭아 아이스티',k:'과일차',p:2800},{n:'아망추',k:'과일차',p:3900},{n:'허니자몽블랙티',k:'과일차',p:3500},{n:'자몽차',k:'과일차',p:3500},{n:'레몬차/유자차',k:'과일차',p:3500},
+  {n:'초코라떼/민트 초코라떼',k:'음료',p:3900},{n:'자색고구마 라떼',k:'음료',p:3900},{n:'곡물라떼',k:'음료',p:3900},{n:'그린티라떼',k:'음료',p:3900},
+  {n:'딸기라떼',k:'음료',p:3900},{n:'블루베리라떼',k:'음료',p:3900},{n:'얼그레이 밀크티',k:'음료',p:4200},{n:'우바 홍차 살구 밀크티',k:'음료',p:4200},{n:'루이보스 초당옥수수 밀크티',k:'음료',p:4200}
+];
+const cafeOf = n => CAFE.find(c => c.n === n);
+function drink(pref, mode, no) {
+  let n, why;
+  if (pref.mood === 'tired') { n = '아샷추'; why = '피곤할 땐 샷 들어간 아샷추'; }
+  else if (mode === 'study') { n = '아메리카노'; why = '공부할 땐 가볍게'; }
+  else if (mode === 'relax') { n = ['바닐라 카페라떼', '얼그레이 밀크티', '자색고구마 라떼', '허니자몽블랙티'].at(no % 4); why = '여유 있을 땐 달달하게'; }
+  else { n = '아메리카노'; why = '밥 먹고 한 잔'; }
+  const c = cafeOf(n);
+  return '추천: ' + c.n + ' ' + won(c.p) + ' (' + why + ')';
+}
+const PLAY = [
+  {n:'콤마 PC방 단국대점',k:'PC방',addr:'죽전로144번길 11-6',hours:'24시간',w:5,open:[[0,1440]]},
+  {n:'갤러리피씨방 용인단대점',k:'PC방',addr:'죽전로168번길 31-1',hours:'영업시간 확인 필요',w:3},
+  {n:'펀&펀코인노래연습장',k:'코인노래방',addr:'죽전로144번길 11-14',hours:'매일 09:00~01:00',w:5,open:[[540,1500]]}
+];
+const PEAK = [710, 750], PEAK_WAIT = 10, CAMPUS_MEAL = 30;
+const TASTES = ['밥','국물','매운','가볍게','면','고기','튀김','해산물','치즈','건강식'];
+const KINDS = ['한식','중식','일식','아시안','분식'];
+const NOODLE = /국수|면|라면|라멘|라죽|우동|소바|짬뽕|짜장|냉면|파스타|라볶이|떡볶이|분짜|칼제비|수제비/;
+const RICE = /밥|덮|가츠동|규동|마제동|카레|오므라이스|나시고랭|리조또|찌개|국밥|정식|불백|포케/;
+const MEAT = /오리|불백|제육|삼겹|고기|카츠|까스|가스|불고기|닭|치킨|우삼겹|규동|동파육|장어|함바그|가라아게|갈비|직화|돈|스팸|소시지|순대|육|차슈|베이컨|햄/;
+MENU.forEach(it => {
+  const t = it.n + ' ' + (it.c || '');
+  if (RICE.test(t) && !it.t.includes('밥')) it.t.push('밥');
+  if (NOODLE.test(t) && !it.t.includes('면')) it.t.push('면');
+  if (MEAT.test(it.n) && !/고기없음/.test(it.n) && !it.t.includes('고기')) it.t.push('고기');
+  const tag = (re, k) => { if (re.test(it.n) && !it.t.includes(k)) it.t.push(k); };
+  tag(/카츠|까스|가스|텐|튀김|가라아게|에비|탕수|돈카츠/, '튀김');
+  tag(/새우|연어|오징어|해물|해산물|에비|장어|참치|짬뽕|삼선/, '해산물');
+  tag(/치즈|크림/, '치즈');
+  if (/포케|샐러드|비빔밥/.test(it.n) || /포케|비빔밥/.test(it.c || '')) it.t.includes('건강식') || it.t.push('건강식');
+  const K = {'바비든든':'한식','값찌개':'한식','51장국밥':'한식','광뚝':'한식','해피덮':'한식','폭풍분식':'분식','빨강파이프':'분식','경성카츠':'일식','도쿄야':'일식','호식당':'일식','백소정':'일식','홍춘':'중식','가오슝':'중식','포포420':'아시안','포후에':'아시안'};
+  const k = it.b === '비비고고' ? (/비빔밥/.test(it.c) ? '한식' : null) : it.b === '폭풍분식' && /포케/.test(it.c) ? null : K[it.b];
+  if (k) it.t.push(k);
+  if (it.b === '가오슝') it.t.push('아시안');
+});
+const SPEED = {'바비든든':4,'비비고고':4,'폭풍분식':3,'도쿄야':2,'가오슝':2,'51장국밥':2,'경성카츠':1,'광뚝':1,'값찌개':1,'포포420':2};
+const STORE_ORDER = ['바비든든','포포420','가오슝','폭풍분식','값찌개','경성카츠','도쿄야','51장국밥','광뚝','비비고고'];
+const SPEED_L = {4:'매우 빠름',3:'빠름',2:'보통',1:'느림'};
+const speedOf = it => it.o ? 0 : (SPEED[it.b] || 0);
+const TIMES = [{v:30,l:'30분'},{v:45,l:'45분'},{v:60,l:'1시간'},{v:90,l:'1시간 반'}];
+const WHERE = [{v:'all',l:'둘 다'},{v:'in',l:'학식만'},{v:'out',l:'학교 앞만'}];
+const DAYS = ['월','화','수','목','금'];
+const SAMPLE = {
+  '월':[{n:'경영학원론',s:'09:00',e:'10:15',b:'상경관'},{n:'마케팅관리',s:'12:00',e:'13:15',b:'상경관'},{n:'경영통계',s:'15:00',e:'16:15',b:'사회과학관'}],
+  '화':[{n:'대학영어',s:'10:30',e:'11:45',b:'국제관'},{n:'데이터분석 입문',s:'12:15',e:'13:30',b:'소프트웨어ICT관'},{n:'창업과 혁신',s:'15:00',e:'16:15',b:'상경관'}],
+  '수':[{n:'경영학원론',s:'09:00',e:'10:15',b:'상경관'},{n:'마케팅관리',s:'12:00',e:'13:15',b:'상경관'},{n:'경영통계',s:'15:00',e:'16:15',b:'사회과학관'}],
+  '목':[{n:'대학영어',s:'10:30',e:'11:45',b:'국제관'},{n:'데이터분석 입문',s:'12:15',e:'13:30',b:'소프트웨어ICT관'}],
+  '금':[{n:'글쓰기와 소통',s:'10:30',e:'11:45',b:'인문관'}]
+};
+const load = (k, d) => { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : d; } catch (e) { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let tt = load('gongang-tt2', JSON.parse(JSON.stringify(SAMPLE)));
+let food = load('gongang-food2', {budget: 10000, time: 60, taste: [], where: 'all'});
+food.taste = (food.taste || []).filter(x => TASTES.includes(x) || KINDS.includes(x));
+food.stores = (food.stores || []).filter(x => STORE_ORDER.includes(x));
+if (typeof food.min !== 'number') food.min = 3000;
+let hist = load('gongang-hist', [{n:'매운돈까스', b:'경성카츠', d:'어제'}]);
+let day = '월';
+let reqs = load('gongang-req', {});
+
+const $ = id => document.getElementById(id);
+const toM = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const fmt = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const won = p => p.toLocaleString('ko-KR') + '원';
+const MAPXY = {'정문':[666, 133], '범정관':[878, 540], '퇴계기념중앙도서관':[1053, 748], '혜당관':[1227, 868], '법학관':[1422, 677], '인문관':[1321, 553], '상경관':[1327, 423], '사범관':[1330, 293], '미디어센터':[1080, 410], '소프트웨어ICT관':[1067, 286], '사회과학관':[670, 651], '제1공학관':[755, 735], '제2공학관':[847, 827], '제3공학관':[933, 907], '국제관':[977, 1177], '미술관':[1707, 1041], '난파음악관':[1369, 1259], '체육관':[2023, 1121], '학교 앞':[338, 228], '대학원동':[1361, 757], '베어토피아':[1678, 865]};
+const RNODE = {j1:[742, 195], n1:[911, 224], n2:[1093, 232], e1:[1177, 289], e2:[1177, 507], e3:[1119, 572], d1:[1171, 622], x:[1360, 820], p1:[1252, 572], p2:[1252, 423], p3:[1252, 293], w1:[761, 319], w2:[653, 468], w3:[579, 585], w4:[588, 729], c:[761, 583], m1:[926, 390], s1:[716, 859], s2:[846, 976], s3:[963, 1069], s4:[1030, 1085], s5:[1184, 1004], b1:[1281, 911], s6:[1317, 1164], e5:[1577, 950], e6:[1821, 926], e7:[1824, 1028], e8:[2023, 1034], r1:[1607, 1028], l1:[1447, 729], e9:[1678, 937]};
+const REDGE = [['정문','j1'],['정문','학교 앞'],['j1','n1'],['j1','w1'],['w1','n1'],['n1','n2'],['n2','e1'],['e1','e2'],['e2','e3'],['e3','d1'],['d1','x'],['d1','p1'],['p1','p2'],['p2','p3'],['w1','w2'],['w2','w3'],['w3','w4'],['w4','s1'],['s1','s2'],['s2','s3'],['s3','s4'],['s4','s5'],['s5','b1'],['b1','x'],['w2','c'],['c','m1'],['m1','n1'],['s5','s6'],['s6','e5'],['e5','e9'],['e9','e6'],['대학원동','x'],['대학원동','l1'],['베어토피아','e9'],['e6','e7'],['e7','e8'],['x','r1'],['r1','e5'],['x','l1'],['소프트웨어ICT관','n2'],['미디어센터','n2'],['미디어센터','m1'],['사범관','p3'],['상경관','p2'],['인문관','p1'],['범정관','m1'],['범정관','c'],['사회과학관','w3'],['사회과학관','c'],['제1공학관','c'],['제1공학관','w4'],['제2공학관','s1'],['제2공학관','제1공학관'],['제3공학관','s2'],['제3공학관','제2공학관'],['국제관','s3'],['퇴계기념중앙도서관','e3'],['퇴계기념중앙도서관','범정관'],['퇴계기념중앙도서관','혜당관'],['혜당관','b1'],['법학관','l1'],['미술관','r1'],['난파음악관','s6'],['체육관','e8']];
+const KID = {'정문':43386845,'범정관':27203654,'퇴계기념중앙도서관':17566325,'혜당관':1418326055,'법학관':17561885,'인문관':17565437,'상경관':17561886,'사범관':11972606,'미디어센터':27203651,'소프트웨어ICT관':27203652,'사회과학관':27203648,'제1공학관':27203647,'제2공학관':17563645,'제3공학관':17567220,'국제관':22466024,'미술관':17563650,'난파음악관':17565747,'체육관':27173202,'대학원동':1508446101};
+const GPT = n => MAPXY[n] || RNODE[n];
+const ADJ = {}; REDGE.forEach(([a, b]) => { const d = Math.hypot(GPT(a)[0] - GPT(b)[0], GPT(a)[1] - GPT(b)[1]); (ADJ[a] = ADJ[a] || []).push([b, d]); (ADJ[b] = ADJ[b] || []).push([a, d]); });
+const ROUTES = {};
+function pathTo(a, b) {
+  const key = a + '>' + b; if (ROUTES[key]) return ROUTES[key];
+  const dist = {[a]: 0}, prev = {}, done = new Set();
+  while (true) {
+    let u = null; for (const n in dist) if (!done.has(n) && (u === null || dist[n] < dist[u])) u = n;
+    if (u === null || u === b) break; done.add(u);
+    (ADJ[u] || []).forEach(([v, d]) => { if (dist[v] === undefined || dist[u] + d < dist[v]) { dist[v] = dist[u] + d; prev[v] = u; } });
+  }
+  if (dist[b] === undefined) return null;
+  const pts = []; for (let n = b; n !== undefined; n = prev[n]) pts.unshift(GPT(n));
+  return ROUTES[key] = {len: dist[b], pts};
+}
+const moveMin = it => 2 * (walk('혜당관', '정문') + it.w);
+const CAFES = [
+  {n:'1847마이샐러드', b:'혜당관', where:'혜당관 1층 1947_commons 안', hours:'월~금 08:00~19:30', open:[[480,1170]], menu:1},
+  {n:'아름다운커피 단국대점', b:'상경관', where:'상경관 2층', hours:'08:00~18:00', open:[[480,1080]]},
+  {n:'르호봇 대학원동점', b:'대학원동', where:'대학원동 1층', hours:'월~금 09:00~19:00', open:[[540,1140]]},
+  {n:'카페르호봇 국제관점', b:'국제관', where:'국제관 1층 108호', hours:'월~금 09:00~17:00', open:[[540,1020]]},
+  {n:'베어토피아', b:'베어토피아', where:'폭포공원 아래 단독 건물', hours:'영업시간 확인 필요', quiet:1}
+];
+function pickCafe(from, to, t, mode, seed, stay) {
+  const ok = CAFES.filter(c => !c.open || c.open.some(([a, b]) => t + walk(from, c.b) >= a && t + walk(from, c.b) + 20 <= b));
+  if (!ok.length) return CAFES[0];
+  const cost = c => walk(from, c.b) + walk(c.b, to) - (mode === 'rest' && c.quiet ? ((stay || 0) >= 60 ? 20 : 3) : 0);
+  const best = Math.min(...ok.map(cost));
+  const near = ok.filter(c => cost(c) <= best + 3);
+  return near[(seed || 0) % near.length];
+}
+// 공부·휴식 자리: 루트는 '건물'이 아니라 이 목록의 정확한 자리로만 보내요.
+// guide: 입구에서 마지막 50m 안내 · outlets: 콘센트 위치/개수 (null = 아직 모름)
+// photo: 입구 사진 경로 · checked: 직접 가서 확인한 날짜 (null이면 '현장 확인 전' 표시)
+// todo:1 = 현장 조사 전이라 추천에서 빠져요. 조사 후 guide/outlets/checked 채우고 todo 지우기
+const SPOTS = [
+  {id:'hd-commons', b:'혜당관', n:'1947_commons', use:['study','rest'], guide:'혜당관 1층 학생식당 홀', seats:600, outlets:'없음', photo:null, open:null, checked:null},
+  {id:'hd-lounge', b:'혜당관', n:'혜당관 휴게실', use:['rest'], guide:'남 209호 · 여 308호', seats:null, outlets:'있음', photo:null, open:[[540,1380]], checked:null},
+  {id:'lib-read', b:'퇴계기념중앙도서관', n:'도서관 열람실', use:['study'], guide:'좌석은 단국 앱 좌석배정에서 확인', seats:null, outlets:'있음', photo:null, open:null, checked:null},
+  {id:'sk-todo', b:'상경관', n:'상경관 공부·휴식 자리', use:['study','rest'], guide:'', seats:null, outlets:null, photo:null, open:null, checked:null, todo:1},
+  {id:'in-todo', b:'인문관', n:'인문관 공부·휴식 자리', use:['study','rest'], guide:'', seats:null, outlets:null, photo:null, open:null, checked:null, todo:1},
+  {id:'lib-dosan', outlets:'있음', b:'퇴계기념중앙도서관', n:'도서관 도산라운지', use:['study','rest'], guide:'퇴계기념중앙도서관 안 도산라운지', al:['도산라운지','도산']},
+  {id:'lib-room', outlets:'있음', b:'퇴계기념중앙도서관', n:'도서관 스터디룸', use:['study'], guide:'미리 예약해야 해요 (당일 예약 불가)', book:1, al:['스터디룸']},
+  {id:'lib-gs25', outlets:'없음', b:'퇴계기념중앙도서관', n:'도서관 GS25', use:['study','rest'], guide:'도서관 GS25 안 자리', al:['도서관 편의점','도서관gs','도서관 gs25']},
+  {id:'hd-207', outlets:'있음', b:'혜당관', n:'혜당관 207호', use:['study'], guide:'혜당관 2층 207호', al:['혜당관207','혜당관 207']},
+  {id:'hd-gs25', outlets:'없음', b:'혜당관', n:'혜당관 GS25', use:['study','rest'], guide:'혜당관 GS25 안 자리', al:['혜당관 편의점','혜당관gs','혜당관 gs25']},
+  {id:'ss-215', outlets:'있음', b:'사회과학관', n:'사회과학관 215호 뒤편', use:['study','rest'], guide:'215호 뒤쪽, 공학관과 이어지는 곳', al:['사과대 215','사과대215','사회과학관 215','215호']},
+  {id:'ict-lobby', outlets:'있음', b:'소프트웨어ICT관', n:'ICT관 1층 로비 라운지', use:['study','rest'], guide:'소프트웨어ICT관 1층 로비 · 따로 쓰는 코딩존 방도 있어요', al:['ICT관 로비','ICT 로비','ICT관 1층','코딩존']},
+  {id:'ict-lounge', outlets:'있음', b:'소프트웨어ICT관', n:'소프트웨어ICT관 라운지', use:['study','rest'], guide:'소프트웨어ICT관 라운지', al:['ICT관 라운지','ICT 라운지']},
+  {id:'int-global', outlets:'있음', b:'국제관', n:'국제관 글로벌라운지', use:['study','rest'], guide:'국제관 글로벌라운지', al:['글로벌라운지','글로벌 라운지']},
+  {id:'mc-5f', outlets:'있음', b:'미디어센터', n:'미디어시티관 5층 라운지', use:['study','rest'], guide:'미디어시티관 5층 라운지', al:['미디어시티관','미디어시티 라운지','미디어센터 라운지']},
+  {id:'bear', outlets:'있음', b:'베어토피아', n:'베어토피아', use:['study','rest'], guide:'폭포공원 아래 단독 건물'}
+];
+const spotOK = (s, at, stay) => !s.todo && (!s.open || s.open.some(([a, z]) => at >= a && at + stay <= z));
+function nearSpot(from, to, use, t, stay) {
+  const ok = SPOTS.filter(s => s.use.includes(use) && !s.book && spotOK(s, t + walk(from, s.b), stay || 20));
+  if (!ok.length) return null;
+  const cost = s => walk(from, s.b) + walk(s.b, to) - (use === 'study' && s.outlets === '있음' ? 3 : 0);
+  return ok.reduce((a, s) => cost(s) < cost(a) ? s : a);
+}
+const spotSub = s => (s.guide || s.b) + (s.outlets ? ' · 콘센트 ' + s.outlets : '');
+const spotDL = s => '<dt>찾아가기</dt><dd>' + esc(s.guide || '현장 조사 후 입력') + '</dd><dt>콘센트</dt><dd>' + esc(s.outlets || '확인 필요') + '</dd>' + (s.seats ? '<dt>좌석</dt><dd>' + s.seats + '석</dd>' : '');
+const cafeSub = (c, pref, mode, seed) => c.where + ' · ' + (c.menu ? drink(pref, mode, seed) : c.hours);
+const nrm = x => String(x).toLowerCase().replace(/\s+/g, '');
+const PLACES = (() => {
+  const out = [], add = (names, o) => names.forEach(a => out.push(Object.assign({a: nrm(a)}, o)));
+  Object.keys(MAPXY).filter(n => !['학교 앞', '베어토피아'].includes(n)).forEach(n => add([n], {kind: 'place', loc: n, label: n}));
+  add(['도서관', '중앙도서관', '퇴계도서관'], {kind: 'place', loc: '퇴계기념중앙도서관', label: '퇴계기념중앙도서관'});
+  add(['ICT관', '소프트웨어관'], {kind: 'place', loc: '소프트웨어ICT관', label: '소프트웨어ICT관'});
+  add(['1947_commons', '1947커먼스', '1947'], {kind: 'place', loc: '혜당관', label: '1947_commons'});
+  SPOTS.filter(s => !s.todo && s.id !== 'bear' && s.id !== 'hd-commons').forEach(s => add([s.n].concat(s.al || []), {kind: 'place', loc: s.b, label: s.n}));
+  const AL = {'1847마이샐러드': ['1847', '마이샐러드'], '아름다운커피 단국대점': ['아름다운커피'], '르호봇 대학원동점': ['르호봇', '르호봇 대학원동'], '카페르호봇 국제관점': ['카페르호봇', '르호봇 국제관'], '베어토피아': []};
+  CAFES.forEach(c => add([c.n].concat(AL[c.n] || []), {kind: 'cafe', loc: c.b, label: c.n, c}));
+  const PA = {'콤마 PC방 단국대점': ['콤마', '콤마PC방', '콤마피씨방'], '갤러리피씨방 용인단대점': ['갤러리피씨방', '갤러리PC방'], '펀&펀코인노래연습장': ['펀&펀', '펀앤펀', '코인노래방', '노래방', '코노']};
+  PLAY.forEach(g => add([g.n].concat(PA[g.n] || []), {kind: 'play', loc: '학교 앞', label: g.n, play: g.n}));
+  add(['PC방', '피씨방'], {kind: 'play', loc: '학교 앞', label: 'PC방', pk: 'PC방'});
+  [...new Set(MENU.map(m => m.b))].forEach(b => { const o = MENU.find(m => m.b === b).o; add([b].concat(b === '도쿄야' ? ['도쿄아'] : []), {kind: 'food', loc: o ? '학교 앞' : '혜당관', label: b, brand: b}); });
+  return out.sort((x, y) => y.a.length - x.a.length);
+})();
+const ORD = {'첫': 1, '한': 1, '두': 2, '세': 3, '네': 4, '다섯': 5};
+const ordNum = x => ORD[x] || Number(x);
+const TIME_RE = /(오전|오후)?\s*(\d{1,2})(?:\s*시\s*(반|(\d{1,2})\s*분)?|:(\d{2}))/g;
+function readTimes(txt) {
+  const times = [];
+  String(txt).replace(TIME_RE, (m, ap, h, ban, mm, cm) => { h = Number(h); if (ap === '오후' && h < 12) h += 12; else if (!ap && h >= 1 && h <= 7) h += 12; times.push(h * 60 + (ban === '반' ? 30 : Number(mm || cm || 0))); return m; });
+  return times;
+}
+// 규칙 기반 해석: AI를 쓸 수 없을 때 쓰는 예비 해석기
+function ruleRead(txt) {
+  const GAP = /(첫|한|두|세|네|다섯|[1-5])\s*(?:번째|번|교시)?\s*(?:수업)?\s*(?:과|와|이랑|하고)?\s*(?:(?:두|세|네|다섯|[2-6])\s*(?:번째|번|교시)?\s*(?:수업)?\s*)?(?:사이|끝나고|후|뒤|다음)/g;
+  const marks = []; let m; while ((m = GAP.exec(txt))) marks.push({at: m.index, gap: ordNum(m[1])});
+  const chunks = marks.length ? marks.map((k, i) => ({gap: k.gap, t: txt.slice(k.at, i + 1 < marks.length ? marks[i + 1].at : undefined)})).map((c, i) => i === 0 && marks[0].at > 0 ? {gap: c.gap, t: txt.slice(0, marks[0].at) + c.t} : c)
+    : String(txt).split(/,|그리고/).map(t => ({gap: null, t}));
+  return chunks.filter(c => c.t.trim()).map(c => {
+    if (!c.gap && marks.length === 0 && /수정|바꿔|바꾸|변경/.test(c.t) && !/공부|과제|놀|게임|카페|쉬|학식|밥|먹|노래|활동|pc|피씨/i.test(c.t)) return null;
+    const n = nrm(c.t), hit = PLACES.find(pl => n.includes(pl.a));
+    const act = /pc방|피씨방|게임|노래|활동|신나|놀/.test(n) ? 'play' : /과제|공부|복습|시험/.test(n) ? 'study' : /학식|밥|점심|식사|먹/.test(n) ? 'meal' : /쉬|휴식|낮잠/.test(n) ? 'rest' : /카페|커피/.test(n) ? 'cafe' : hit ? 'visit' : null;
+    const tm = readTimes(c.t);
+    return {gap: c.gap, start: tm[0] !== undefined ? fmt(tm[0]) : null, end: tm[1] !== undefined ? fmt(tm[1]) : null, until: tm.length === 1 && /까지/.test(c.t) && !/부터/.test(c.t),
+      activity: act, place: hit && !(act === 'play' && hit.kind === 'place') ? hit.label : null, campus_meal: /학식/.test(n), note: /과제/.test(n) ? '과제' : /복습/.test(n) ? '복습' : /게임/.test(n) ? '게임' : /활동|신나/.test(n) ? '신나게' : '', raw: c.t.trim()};
+  }).filter(Boolean);
+}
+const isModify = txt => /수정|바꿔|바꾸|변경|말고|대신|마음에\s*안/.test(txt);
+const ACT_L = {meal: '식사', study: '공부', play: '놀기', cafe: '카페', rest: '휴식', visit: '들르기'};
+function makeItem(o, classes) {
+  const raw = String(o.raw || '').trim();
+  if (o.unknown_place) return {err: o.unknown_place};
+  let pl = null;
+  if (o.place) { const q = nrm(o.place); pl = PLACES.find(p => nrm(p.label) === q || p.a === q) || PLACES.find(p => q.includes(p.a)); if (!pl) return {err: o.place}; }
+  const act = ACT_L[o.activity] ? o.activity : pl ? ({food: 'meal', play: 'play', cafe: 'cafe'}[pl.kind] || 'visit') : null;
+  if (!act) return {err: '요청'};
+  const r = {txt: raw, act, note: String(o.note || '').slice(0, 12)};
+  const gap = Number(o.gap);
+  if (gap) { if (gap < 1 || gap >= classes.length) return {err: raw, why: '그 요일엔 ' + gap + '번째와 ' + (gap + 1) + '번째 수업 사이가 없어요.'}; r.gap = gap; }
+  const okT = x => typeof x === 'string' && /^\d{1,2}:\d{2}$/.test(x);
+  if (okT(o.start) || okT(o.end)) {
+    if (okT(o.start) && okT(o.end)) { r.s = toM(o.start); r.e = toM(o.end); }
+    else if (o.until || !okT(o.start)) { r.e = toM(o.end || o.start); r.s = r.e - 30; }
+    else { r.s = toM(o.start); r.e = r.s + 30; }
+    if (r.e <= r.s) return {err: raw, why: '끝나는 시간이 시작 시간보다 늦어야 해요.'};
+  }
+  if (pl && pl.kind === 'food') Object.assign(r, {kind: 'food', loc: pl.loc, label: pl.label, brand: pl.brand});
+  else if (act === 'meal') Object.assign(r, pl && pl.loc !== '혜당관' ? {kind: 'place', loc: pl.loc, label: pl.label} : {kind: 'food', loc: '혜당관', label: o.campus_meal || (pl && pl.loc === '혜당관') ? '학식' : '점심', where: o.campus_meal || pl ? 'in' : 'all'});
+  else if (pl && pl.kind === 'play') Object.assign(r, {kind: 'play', loc: '학교 앞', label: pl.label, play: pl.play, pk: pl.pk});
+  else if (act === 'play') Object.assign(r, {kind: 'play', loc: '학교 앞', label: /노래|활동|신나/.test(raw + r.note) ? '코인노래방' : 'PC방', pk: /노래|활동|신나/.test(raw + r.note) ? '코인노래방' : 'PC방'});
+  else if (pl && pl.kind === 'cafe') Object.assign(r, {kind: 'cafe', loc: pl.loc, label: pl.label, cafe: pl.c.n});
+  else if (pl) Object.assign(r, {kind: 'place', loc: pl.loc, label: pl.label});
+  else if (act === 'study') Object.assign(r, {kind: 'place', loc: '퇴계기념중앙도서관', label: '퇴계기념중앙도서관'});
+  else if (act === 'cafe' || act === 'rest') Object.assign(r, {kind: 'cafe', loc: null, label: '카페', cafe: null});
+  else return {err: raw || '요청'};
+  if (r.s !== undefined && !r.loc) { r.loc = '혜당관'; r.label = '1847마이샐러드'; r.cafe = '1847마이샐러드'; }
+  return {req: r};
+}
+const kakaoTo = (loc, place) => loc === '베어토피아' ? 'https://map.naver.com/p/search/' + encodeURIComponent('단국대학교 죽전캠퍼스 베어토피아') : KID[loc] ? 'https://map.kakao.com/link/to/' + KID[loc] : 'https://map.kakao.com/link/search/' + encodeURIComponent((place || loc) + ' 단국대');
+const walk = (a, b) => { if (a === b) return 1; const r = MAPXY[a] && MAPXY[b] && pathTo(a, b); if (r) return Math.max(2, Math.round(1 + r.len / 95)); const k = [ZONE[a], ZONE[b]].sort().join(''); return ZW[k] || 8; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+
+function need(it, from, to) {
+  if (!it.o) return (from === '혜당관' ? 0 : walk(from, '혜당관')) + CAMPUS_MEAL + (to === '혜당관' ? 0 : walk('혜당관', to));
+  return walk(from, '정문') + it.w + 5 + it.m + 15 + it.w + walk('정문', to);
+}
+function recommend(opt) {
+  const recent = hist.slice(0, 3).map(h => h.b);
+  const from = opt.from || '혜당관', to = opt.to || '혜당관';
+  return MENU.map((it, id) => {
+    let s = 0; const why = [];
+    if (opt.where === 'in' && it.o) return null;
+    if (opt.where === 'out' && !it.o) return null;
+    if (it.off && opt.day && it.off.includes(opt.day)) return null;
+    if (opt.stores && opt.stores.length && !opt.stores.includes(it.b)) return null;
+    if (it.p > opt.budget) return null;
+    if (opt.min && it.p < opt.min) return null;
+    if (it.open && opt.at !== undefined) { const at = opt.at + (it.o ? walk(from, '정문') + it.w : 0); if (!it.open.some(([a, b]) => at >= a && at + it.m + 15 <= b)) return null; }
+    let total = need(it, from, to);
+    if (opt.at !== undefined) {
+      const atIn = opt.at + (it.o ? 0 : walk(from, '혜당관'));
+      if (!it.o && atIn < PEAK[1] && atIn + CAMPUS_MEAL > PEAK[0]) { total += PEAK_WAIT; s -= 2; why.push('11:50~12:30 혼잡 · 대기 약 ' + PEAK_WAIT + '분'); }
+      if (it.o && opt.at < PEAK[1] && opt.at + 30 > PEAK[0]) { s += 1; why.push('학식이 붐비는 시간이라 학교 앞도 좋아요'); }
+    }
+    if (total > opt.time) return null;
+    const sp = speedOf(it);
+    opt.taste.forEach(t => {
+      if (t === '빨리' && sp) { const add = {4:3,3:2,2:0,1:-2}[sp]; s += add; if (add > 0) why.push('나오는 속도 ' + SPEED_L[sp]); return; }
+      if (it.t.includes(t)) { s += 3; why.push(t + ' 메뉴'); }
+    });
+    if (opt.mood === 'hungry' && it.t.includes('든든')) { s += 2; why.push('배고픈 날엔 든든하게'); }
+    if (opt.mood === 'tired' && it.t.includes('국물')) { s += 2; why.push('피곤할 땐 따뜻한 국물'); }
+    if (sp && opt.time - total < 10) { if (sp >= 3) { s += 1; why.push('빨리 나오는 가게'); } else if (sp === 1) s -= 1; }
+    if (it.o && opt.time - total >= 15) { s += 1; why.push('공강이 넉넉해서 학교 앞까지 다녀올 수 있어요'); }
+    if (!it.o && opt.time - total < 10) { s += 1; why.push('시간이 빠듯할 땐 가까운 학식'); }
+    if (recent.includes(it.b)) { s -= 4; } else { s += 1; }
+    if (it.r || it.v) s += 1;
+    const under = opt.budget - it.p;
+    if (under <= 1500) { s += 4; why.unshift('원하는 가격대에 맞아요'); }
+    else if (under <= 3000) { s += 2; why.push('예산에 가까운 가격'); }
+    else if (under > 5000) s -= 3;
+    if (!why.length) why.push('조건에 맞는 무난한 선택');
+    return {it, id, s, why, total};
+  }).filter(Boolean).sort((a, b) => b.s - a.s || b.it.p - a.it.p);
+}
+
+function plan(prev, next, pref, state) {
+  const steps = [];
+  const add = o => steps.push(Object.assign({at: cur}, o));
+  let t = toM(prev.e), cur = prev.b;
+  const end = toM(next.s);
+  const gap = end - t;
+  const visits = pref.visits || [];
+  const inGap = v => v.gap == null || v.gap === state.betweenK;
+  const ordered = visits.filter(v => v.gap === state.betweenK).concat(visits.filter(v => v.gap == null));
+  const pending = kind => ordered.find(v => !state.done.has(v.i) && (!kind || v.kind === kind));
+  const targeted = visits.some(v => v.gap === state.betweenK && v.kind !== 'food' && !state.done.has(v.i));
+  const chooseCafe = (from, to, mode, seed, stay) => { const cv = pending('cafe'); if (cv) { state.done.add(cv.i); return CAFES.find(c => c.n === cv.cafe); } return pickCafe(from, to, t, mode, seed, stay); };
+  const go = (to, why) => { if (to === cur) return; const w = walk(cur, to); if (to !== cur) add({t, at: to, k:'이동', w, title: to + '(으)로 이동', sub: '걸어서 약 ' + w + '분' + (why ? ' · ' + why : '')}); t += w; cur = to; };
+  if (gap < 25) {
+    const st = STORE[prev.b] || STORE[next.b];
+    if (st && pref.mood === 'hungry') add({t, k:'간식', title: '편의점에서 간단히 요기', sub: st + ' 편의점'});
+    go(next.b, next.fixed ? '내 일정' : '다음 수업 강의실');
+    return steps;
+  }
+  const lunchOverlap = Math.min(end, 840) - Math.max(t, 660);
+  const lateLunch = gap >= 45 && t >= 660 && t <= 870;
+  const fv = pending('food');
+  const timingOK = lunchOverlap >= 40 || lateLunch || (pref.mood === 'hungry' && gap >= 45);
+  if (!state.ate && ((fv && (fv.gap != null ? gap >= 35 : timingOK || gap >= 45)) || (pref.want.meal && !state.aiAte && !targeted && (!pref.mealGap || pref.mealGap === state.betweenK) && timingOK))) {
+    const wait = Math.max(0, 660 - t);
+    const win = end - t - (wait >= 20 ? wait : 0);
+    const cands = recommend({budget: fv && fv.brand ? Math.max(food.budget, 30000) : food.budget, min: fv && fv.brand ? 0 : food.min, time: win, taste: food.taste, mood: pref.mood, where: fv ? (fv.where || 'all') : food.where, stores: fv ? null : food.stores, day: pref.day, from: cur, to: next.b, at: fv && fv.gap != null ? Math.max(t, 600) : Math.max(t, 660)});
+    const fpick = fv && (fv.brand ? cands.find(r => r.it.b === fv.brand) : cands[0]);
+    const pick = fpick || (pref.want.meal && !state.aiAte && !(fv && state.laterGap) ? cands.find(r => r.it.p <= food.budget) : null);
+    if (fv && pick && pick === fpick) state.done.add(fv.i);
+    if (wait >= 20 && pick) {
+      const rest = pref.mood === 'tired' || (pref.want.rest && !pref.want.study);
+      if (!pick.it.o) {
+        go('혜당관', '1947_commons');
+        const pre = Math.max(0, 660 - t);
+        if (pre >= 15) { const st = !rest && pref.want.study; const cf = !rest && !st && pref.want.cafe; add({t, k: st ? '복습' : cf ? '카페' : '휴식', title: st ? '1947_commons에 자리 잡고 ' + pre + '분 복습' : cf ? '1847마이샐러드에서 ' + pre + '분 여유' : '자리 잡고 ' + pre + '분 쉬기', sub: '점심 붐비기 전에 자리 확보' + (cf ? ' · ' + drink(pref, 'relax', state.gapNo) : '')}); if (cf) state.cafeGap = state.gapNo; }
+        t = Math.max(t, 660);
+      } else {
+        const st = !rest && pref.want.study, sp = nearSpot(cur, '정문', st ? 'study' : 'rest', t, 15);
+        const back = sp ? walk(cur, sp.b) + walk(sp.b, '정문') - walk(cur, '정문') : 0;
+        const pre = 660 - t - walk(cur, '정문') - pick.it.w - back;
+        if (pre >= 15 && sp) { go(sp.b, sp.n); add({t, k: st ? '복습' : '휴식', place: sp.n, spot: sp.id, title: sp.n + '에서 ' + pre + '분 ' + (st ? '복습' : '쉬기'), sub: spotSub(sp) + ' · 끝나면 학교 앞으로 점심 먹으러 출발'}); t += pre; }
+        else if (pre >= 15) { add({t, k: '여유', title: pre + '분 여유', sub: '가까운 곳에 확인된 자리가 아직 없어요', nomap: 1}); t += pre; }
+      }
+    }
+    if (pick && pick.it.o) {
+      const w = walk(cur, '정문') + pick.it.w;
+      add({t, at:'OUT', place: pick.it.b, k:'이동', w, title: '학교 앞 ' + pick.it.b + '(으)로 이동', sub: '정문 지나 걸어서 약 ' + w + '분'});
+      t += w; cur = '정문';
+      const dur = 5 + pick.it.m + 15;
+      add({t, at:'OUT', place: pick.it.b, addr: pick.it.memo, k:'학교 앞', title: pick.it.n + ' (' + pick.it.b + ')', sub: (pick.it.v ? '' : '약 ') + won(pick.it.p) + ' · ' + pick.why[0] + ' · 약 ' + dur + '분', more: 1});
+      t += dur + pick.it.w;
+    } else if (pick) {
+      go('혜당관', '1947_commons');
+      let dur = CAMPUS_MEAL, note = '';
+      if (t + 10 <= PEAK[0] && t + dur > PEAK[0]) { note = ' · 붐비기 전에 먼저 주문'; }
+      else if (t < PEAK[1] && t + dur > PEAK[0]) {
+        const hold = PEAK[1] - t;
+        if (hold <= 60 && PEAK[1] + dur + walk('혜당관', next.b) <= end) {
+          if (hold >= 10) add({t, k: '복습', title: '붐비는 시간 피해서 ' + hold + '분 복습', sub: '11:50~12:30은 학식이 가장 붐벼요 · 12:30에 식사'});
+          t = PEAK[1]; note = ' · 혼잡 시간 피해서';
+        } else { dur += PEAK_WAIT; note = ' · 혼잡 시간이라 대기 약 ' + PEAK_WAIT + '분 포함'; }
+      }
+      const why0 = pick.why.find(w => !w.startsWith('11:50')) || pick.why[0];
+      add({t, k:'학식', title: pick.it.n + ' (' + pick.it.b + ')', sub: won(pick.it.p) + ' · ' + why0 + note, more: 1});
+      t += dur;
+    } else if (!(fv && state.laterGap)) {
+      go('혜당관', '1947_commons');
+      add({t, k:'학식', title: '1947_commons에서 빠르게 한 끼', sub: '조건에 맞는 메뉴가 없어요. 가격 범위나 장소 설정을 바꿔 보세요', more: 1});
+      t += 20;
+    }
+    if (pick || !(fv && state.laterGap)) state.ate = true;
+  }
+  state.playedNow = false;
+  const pv = pending('play');
+  if (pref.want.play || pv) {
+    const room = end - t - walk(cur, '정문') - walk('정문', next.b);
+    const longOne = room >= 75 || !!(pv && pv.pk === 'PC방');
+    const cands = PLAY.filter(p => (longOne ? true : p.k === '코인노래방') && (!p.open || p.open.some(([a, b]) => t >= a && t < b)));
+    const pick = pv ? cands.find(p => pv.play ? p.n === pv.play : !pv.pk || p.k === pv.pk) || (pv.pk ? null : cands[0]) : (cands.find(p => p.k === (longOne && (state.gapNo + DAYS.indexOf(pref.day)) % 2 === 0 ? 'PC방' : '코인노래방')) || cands[0]);
+    if (pick) {
+      const dur = room - 2 * pick.w - 5;
+      if (dur >= 25) {
+        const w = walk(cur, '정문') + pick.w;
+        add({t, at:'OUT', place: pick.n, k:'이동', w, title: pick.n + '(으)로 이동', sub: '정문 지나 걸어서 약 ' + w + '분'});
+        t += w; cur = '정문';
+        add({t, at:'OUT', place: pick.n, addr: pick.addr + ' · ' + pick.hours, k: pick.k, title: pick.n + '에서 ' + dur + '분 놀기', sub: pick.addr + ' · ' + pick.hours + ' · 다음 수업 ' + (pick.w + walk('정문', next.b)) + '분 전에 나오기'});
+        t += dur + pick.w; state.played = true; state.playedNow = true; if (pv) state.done.add(pv.i);
+      }
+    }
+  }
+  let left = end - t - walk(cur, next.b);
+  const W = pref.want;
+  for (const vv of ordered.filter(v => !state.done.has(v.i) && (v.kind === 'place' || v.kind === 'cafe'))) {
+    if (state.playedNow && cur === '정문') break;
+    const c = vv.kind === 'cafe' ? (vv.cafe ? CAFES.find(x => x.n === vv.cafe) : pickCafe(cur, next.b, t, vv.act === 'rest' ? 'rest' : 'relax', state.gapNo, left)) : null;
+    const loc = c ? c.b : vv.loc, label = c ? c.n : vv.label;
+    const extra = walk(cur, loc) + walk(loc, next.b) - (cur === next.b ? 0 : walk(cur, next.b));
+    const long = vv.act === 'study' || vv.act === 'rest' || vv.kind === 'cafe';
+    const room = left - extra, stay = long ? (vv.gap != null ? room : Math.min(60, room)) : 20;
+    if (room >= (long ? 20 : 15)) {
+      go(loc, '직접 넣은 일정');
+      const verb = vv.act === 'study' ? (vv.note || '공부') : vv.act === 'rest' ? '쉬기' : vv.kind === 'cafe' ? '여유' : '';
+      add({t, k: '내 일정', place: label, addr: c ? c.where + ' · ' + c.hours : undefined, title: verb ? label + '에서 ' + stay + '분 ' + verb : label + ' 들르기 (' + stay + '분)', sub: '직접 넣은 일정 · ' + vv.txt});
+      t += stay; state.done.add(vv.i); left = end - t - walk(cur, next.b);
+    }
+  }
+  const tired = pref.mood === 'tired' || (W.rest && !W.study);
+  const cafeStay = (mode, tag) => { const c = chooseCafe(cur, next.b, mode, state.gapNo + DAYS.indexOf(pref.day), left); go(c.b, c.n); left = end - t - walk(cur, next.b); add({t, k: tag, place: c.n, addr: c.where + ' · ' + c.hours, title: c.n + '에서 ' + left + '분 ' + (mode === 'rest' ? '쉬기' : '여유'), sub: cafeSub(c, pref, 'relax', state.gapNo)}); t += left; };
+  const rest = () => { if (pref.mood !== 'tired' && W.rest) return cafeStay('rest', '휴식'); const sp = nearSpot(cur, next.b, 'rest', t, 20) || SPOTS.find(s => s.id === 'hd-lounge'); go(sp.b, sp.n); left = end - t - walk(cur, next.b); add({t, k:'휴식', place: sp.n, spot: sp.id, title: sp.n + '에서 ' + left + '분 쉬기', sub: spotSub(sp)}); t += left; };
+  if (state.playedNow && cur === '정문') { /* 놀고 바로 수업으로 */ }
+  else if (left >= 60) {
+    if (tired && (W.rest || pref.mood === 'tired')) rest();
+    else if (W.study) {
+      if (W.cafe && left >= 80) { const c = chooseCafe(cur, '퇴계기념중앙도서관', 'study', state.gapNo); go(c.b, c.n); add({t, k:'커피', place: c.n, addr: c.where + ' · ' + c.hours, title: c.n + '에서 커피 한 잔', sub: '15분 · ' + cafeSub(c, pref, 'study', state.gapNo)}); t += 15; }
+      const sp = nearSpot(cur, next.b, 'study', t, 40) || SPOTS.find(s => s.id === 'lib-read'); go(sp.b, sp.n);
+      left = end - t - walk(cur, next.b);
+      add({t, k:'공부', place: sp.n, spot: sp.id, title: sp.n + '에서 ' + left + '분 집중', sub: spotSub(sp) + ' · ' + next.n + ' 미리 보기'});
+      t += left;
+    } else if (W.cafe) {
+      cafeStay('relax', '카페');
+    } else if (W.rest) rest();
+  } else if (left >= 20 && (tired || (W.rest && !W.cafe))) {
+    rest();
+  } else if (left >= 25 && (W.cafe || W.study) && !(state.cafeGap === state.gapNo && !W.study)) {
+    if (W.cafe && state.cafeGap !== state.gapNo) {
+      if (cur !== '혜당관' && STORE[cur]) add({t, k:'커피', title: '편의점에서 커피 사서 다음 강의실로', sub: STORE[cur] + ' 편의점'});
+      else { const c = chooseCafe(cur, next.b, 'after', state.gapNo); go(c.b, c.n); add({t, k:'커피', place: c.n, addr: c.where + ' · ' + c.hours, title: c.n + '에서 커피', sub: cafeSub(c, pref, W.study ? 'study' : 'after', state.gapNo)}); }
+    }
+    left = end - t - walk(cur, next.b);
+    if (W.study && left >= 10) add({t: t + (W.cafe ? 5 : 0), k:'복습', title: (W.cafe ? 10 : Math.min(left, 30)) + '분 미리 보기', sub: next.n + ' 지난 시간 필기 훑기'});
+    t = end - walk(cur, next.b);
+  }
+  go(next.b, next.fixed ? '내 일정' : '다음 수업 강의실');
+  return steps;
+}
+
+const WANTS = [{k:'meal',l:'식사'},{k:'study',l:'공부'},{k:'cafe',l:'카페'},{k:'rest',l:'휴식'},{k:'play',l:'놀기'}];
+let want = load('gongang-want', {meal: true, study: true, cafe: true, rest: false, play: false});
+const NUM = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+const INFO = {
+  '혜당관': {entr:'1층 1947_commons(학생식당·1847마이샐러드), 2층 편의점, 휴게실 남 209호·여 308호', seats:'1947_commons 600석', outlet:null},
+  '퇴계기념중앙도서관': {entr:'열람실', seats:'좌석배정 앱에서 확인', outlet:null},
+  '학교 앞': {entr:'정문 밖 죽전로 일대', seats:null, outlet:null}
+};
+function drawMap(stops) {
+  const el = $('map'); if (!el) return;
+  const seq = []; stops.forEach(st => { const n = st.loc; if (!seq.length || seq[seq.length - 1].loc !== n) seq.push({loc: n, nums: [st.no]}); else seq[seq.length - 1].nums.push(st.no); });
+  const byLoc = {}; seq.forEach(x => { (byLoc[x.loc] = byLoc[x.loc] || []).push(...x.nums); });
+  const P = n => MAPXY[n] || MAPXY['혜당관'];
+  const path = []; seq.forEach((x, i) => { if (!i) { path.push(P(x.loc)); return; } const a = seq[i - 1].loc, r = MAPXY[a] && MAPXY[x.loc] && pathTo(a, x.loc); if (r) path.push(...r.pts.slice(1)); else { if ((x.loc === '학교 앞') !== (a === '학교 앞')) path.push(P('정문')); path.push(P(x.loc)); } });
+  const used = Object.keys(byLoc).map(P).concat(path); const AR = el.clientWidth && el.clientHeight ? el.clientWidth / el.clientHeight : 2576 / 1481;
+  let x0 = Math.min(...used.map(p => p[0])) - 260, x1 = Math.max(...used.map(p => p[0])) + 260, y0m = Math.min(...used.map(p => p[1])) - 220, y1 = Math.max(...used.map(p => p[1])) + 220;
+  let vw = Math.max(x1 - x0, 1300), vh = Math.max(y1 - y0m, 1300 / AR);
+  if (vw / vh > AR) vh = vw / AR; else vw = vh * AR;
+  vw = Math.min(vw, 2576); vh = Math.min(vh, 1803);
+  const cx = (x0 + x1) / 2, cy = (y0m + y1) / 2;
+  const vx = Math.min(Math.max(cx - vw / 2, 0), 2576 - vw), vy = Math.min(Math.max(cy - vh / 2, 0), 1803 - vh);
+  const z = Math.max(0.8, Math.min(2, (vw / 2576) * 900 / Math.max(el.clientWidth || 700, 300)));
+  let svg = '<svg viewBox="' + vx + ' ' + vy + ' ' + vw + ' ' + vh + '" preserveAspectRatio="xMidYMid meet" role="group" aria-label="' + day + '요일 번호 경로"><image href="campus2.jpg" x="0" y="0" width="2576" height="1803"/>';
+  svg += '';
+  const [gx, gy] = P('학교 앞');
+  // 지도 사진은 다크 모드에서도 밝아서, 지도 위 글자·선 색은 고정값을 써요
+  svg += '<rect x="' + (gx - 150) + '" y="' + (gy - 70) + '" width="300" height="140" rx="24" fill="#fdeee6" fill-opacity=".9" stroke="#c2410c" stroke-width="5" stroke-dasharray="16 12"/><text class="lbl" x="' + gx + '" y="' + (gy - 90) + '" text-anchor="middle" font-size="46" font-weight="700" fill="#b4380a">학교 앞</text>';
+  const pts = path.map(p => p.join(',')).join(' ');
+  svg += '<polyline points="' + pts + '" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>';
+  svg += '<polyline points="' + pts + '" fill="none" stroke="#1f2a44" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/>';
+  if (seq.some(x => x.loc === '학교 앞')) { const [mx, my] = P('정문'); svg += '<circle cx="' + mx + '" cy="' + my + '" r="' + 14 * z + '" fill="#fff" stroke="#1f2a44" stroke-width="' + 6 * z + '"/><text class="lbl" x="' + (mx + 26 * z) + '" y="' + (my - 18 * z) + '" font-size="' + 38 * z + '" font-weight="700" fill="#1f2a44">정문</text>'; }
+  Object.keys(byLoc).forEach(n => {
+    const [x, y] = P(n); const nos = byLoc[n], nums = nos.map(i => NUM.charAt(i - 1)).join('');
+    const left = x > 1900 || n === '학교 앞' || x > vx + vw * 0.7;
+    const st0 = stops.find(s => s.no === nos[0]) || {};
+    svg += '<g class="mk' + (nos.includes(hiNo) ? ' on' : '') + '" data-nos="' + nos.join(' ') + '" tabindex="0" role="button" aria-label="' + esc(n) + ' ' + nos.join(', ') + '번, 일정으로 이동" style="--c:' + CV(st0.k) + '">';
+    svg += '<circle class="ring" cx="' + x + '" cy="' + y + '" r="' + 62 * z + '" stroke-width="' + 12 * z + '"/>';
+    svg += '<circle class="dm" cx="' + x + '" cy="' + y + '" r="' + 40 * z + '" stroke="#fff" stroke-width="' + 8 * z + '"/><text class="tn" x="' + x + '" y="' + (y + 15 * z) + '" text-anchor="middle" font-size="' + 44 * z + '" font-weight="700">' + nos[0] + '</text>';
+    if (nos.length > 1) svg += '<text class="lbl" x="' + (x + (left ? -54 : 54) * z) + '" y="' + (y + 16 * z) + '" text-anchor="' + (left ? 'end' : 'start') + '" font-size="' + 46 * z + '" font-weight="700" fill="#111827">' + nums + '</text>';
+    svg += '</g>';
+  });
+  el.innerHTML = svg + '</svg>';
+}
+let lastStops = [];
+// ── 화면 전용 도우미 (디자인): 활동별 노선 색, 번호 배지, 지도-일정 연결, 다음 공강 카드 ──
+const CATK = k => !k || k === '수업' ? 'class' : k === '이동' ? 'move' : /공부|복습/.test(k) ? 'study' : /학식|학교 앞|간식/.test(k) ? 'meal' : /휴식|여유/.test(k) ? 'rest' : /커피|카페/.test(k) ? 'cafe' : /PC방|노래/.test(k) ? 'play' : 'mine';
+const CV = k => 'var(--c-' + CATK(k) + ')';
+const numB = (no, k) => '<button class="num" type="button" data-no="' + no + '" style="--c:' + CV(k) + '" aria-label="지도에서 ' + no + '번 보기">' + no + '</button>';
+const durL = m => ((m >= 60 ? Math.floor(m / 60) + '시간 ' : '') + (m % 60 ? m % 60 + '분' : '')).trim();
+const mmdd = d => { const m = String(d).match(/(\d{1,2})[-./](\d{1,2})$/); return m ? m[1].padStart(2, '0') + '/' + m[2].padStart(2, '0') : String(d); };
+const ICON = {
+  plug: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></svg>',
+  seat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v9h10M7 12v9M17 12v9M5 12h14"/></svg>',
+  vol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 9a4 4 0 0 1 0 6"/></svg>',
+  cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'
+};
+const SAMPLE_JSON = JSON.stringify(SAMPLE);
+let hiNo = 0, heroI = null, heroDay = null, ttInit = false, demoUndo = null;
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+function pickStop(no, from) {
+  hiNo = no;
+  document.querySelectorAll('#tl > li.on').forEach(e => e.classList.remove('on'));
+  const li = document.querySelector('#tl > li[data-st="' + no + '"]');
+  if (li) li.classList.add('on');
+  document.querySelectorAll('#map .mk').forEach(g => g.classList.toggle('on', g.dataset.nos.split(' ').includes(String(no))));
+  if (from === 'map') { if (li) li.scrollIntoView({behavior: smooth(), block: 'center'}); return; }
+  const r = $('map').getBoundingClientRect(), seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+  if (seen < r.height * 0.6) $('map').scrollIntoView({behavior: smooth(), block: 'center'});
+}
+function renderHero(gs, empty) {
+  const h = $('hero');
+  const demoLine = demoUndo && JSON.stringify(tt) === SAMPLE_JSON ? '<p class="hdemo">예시 시간표를 보고 있어요.<button class="link" type="button" data-demoundo="1">내 시간표로 되돌리기</button></p>' : '';
+  if (empty) { h.innerHTML = '<p class="hk"><span><b>' + day + '요일</b></span></p><p class="hempty">시간표를 넣으면 다음 공강에 할 일이 여기 나와요.</p><button class="demo" type="button" data-demo="1">예시로 보기</button>' + demoLine; return; }
+  if (!gs.length) { h.innerHTML = '<p class="hk"><span><b>' + day + '요일</b></span></p><p class="hempty">이 날은 수업 사이에 공강이 없어요.</p>' + demoLine; heroSay(day + '요일, 이 날은 수업 사이에 공강이 없어요.'); return; }
+  const now = new Date(), today = DAYS[now.getDay() - 1], nowM = now.getHours() * 60 + now.getMinutes();
+  let auto = 0, lead = '';
+  if (day === today) { const k = gs.findIndex(g => toM(g.next.s) > nowM); if (k >= 0) { auto = k; lead = toM(gs[k].prev.e) <= nowM ? '지금 공강' : '다음 공강'; } }
+  if (heroI == null || heroI >= gs.length) heroI = auto;
+  const g = gs[heroI];
+  const label = heroI === auto && lead ? lead : day + '요일 공강';
+  const stopsH = g.stops.length ? g.stops.map(s => s.no
+    ? '<li><button class="hstop" type="button" data-no="' + s.no + '"><span class="num" style="--c:' + CV(s.k) + '">' + s.no + '</span><span class="what"><b>' + esc(s.place) + '</b><small>' + esc(s.k) + ' · ' + fmt(s.t) + '부터</small></span><span class="go" aria-hidden="true">지도 ↓</span></button></li>'
+    : '<li><div class="hstop"><span class="what"><b>' + esc(s.place) + '</b><small>' + esc(s.k) + ' · ' + fmt(s.t) + '부터</small></span></div></li>').join('')
+    : '<li class="hnone">바로 ' + esc(g.next.b) + '(으)로 가면 돼요 · 걸어서 약 ' + (g.walk || 1) + '분</li>';
+  h.innerHTML = '<p class="hk"><span><b>' + label + '</b> · ' + (heroI + 1) + '/' + gs.length + (g.ai ? ' · AI로 바꿈' : '') + '</span>' +
+    (gs.length > 1 ? '<span class="hnav"><button type="button" data-hero="-1" aria-label="이전 공강"' + (heroI ? '' : ' disabled') + '>‹</button><button type="button" data-hero="1" aria-label="다음 공강"' + (heroI < gs.length - 1 ? '' : ' disabled') + '>›</button></span>' : '') + '</p>' +
+    '<p class="ht"><span>' + g.prev.e + '–' + g.next.s + '</span><small>' + durL(g.len) + '</small></p>' +
+    '<ol class="hs">' + stopsH + '</ol>' +
+    '<p class="hnext">다음 ' + (g.next.fixed ? '일정' : '수업') + ' <b>' + esc(g.next.n) + '</b> · ' + g.next.s + ' · ' + esc(g.next.b) + '</p>' + demoLine;
+  heroSay(label + ' ' + (heroI + 1) + '/' + gs.length + ', ' + g.prev.e + '–' + g.next.s + ', ' + (g.stops.length ? g.stops.map(s => s.place).join(', ') : '바로 ' + g.next.b));
+}
+// 스크린리더 알림: 첫 화면은 건너뛰고, 공강 카드 내용이 바뀔 때만 읽어 줘요
+var heroSaid = null;
+function heroSay(t) { if (heroSaid !== null && t !== heroSaid) $('heroLive').textContent = t; heroSaid = t; }
+function loadDemo() {
+  const cur = JSON.stringify(tt);
+  if (cur !== SAMPLE_JSON) demoUndo = cur;
+  tt = JSON.parse(SAMPLE_JSON); keep('gongang-tt2', tt);
+  if (!tt[day] || !tt[day].length) day = '월';
+  renderRoutine();
+}
+const mapRO = new ResizeObserver(() => drawMap(lastStops));
+
+// ── AI 공강 일정: 요청을 읽고 공강마다 일정을 새로 짜요. 시간 계산은 앱이 해요 ──
+let aiPlans = load('gongang-ai', {});
+if (!aiPlans || typeof aiPlans !== 'object' || Array.isArray(aiPlans)) aiPlans = {};
+let lastGaps = [], undo = null;
+const SPOT = [
+  {n:'혜당관 휴게실', loc:'혜당관', named:1, open:[[540,1380]], addr:'혜당관 남 209호 · 여 308호 · 09:00~23:00', info:'남 209호·여 308호, 09:00~23:00, 쉬기·낮잠'},
+  {n:'1947_commons', loc:'혜당관', addr:'혜당관 1층 학생식당 · 600석', info:'혜당관 1층 학생식당 600석, 학식 가게들이 모여 있고 자리 잡고 쉬거나 복습할 수 있어'},
+  {n:'폭포공원', loc:'베어토피아', named:1, addr:'베어토피아 위쪽 캠퍼스 공원', info:'베어토피아 위쪽 캠퍼스 공원, 산책·바람 쐬기'}
+];
+const AIP = {};
+Object.keys(MAPXY).filter(n => n !== '학교 앞' && n !== '베어토피아').forEach(n => { AIP[n] = {n, loc: n, kind: 'bld'}; });
+SPOT.forEach(s => { AIP[s.n] = Object.assign({kind: 'spot'}, s); });
+SPOTS.filter(s => !s.todo && !AIP[s.n]).forEach(s => { AIP[s.n] = {kind: 'spot', n: s.n, loc: s.b, named: 1, open: s.open || undefined, addr: s.guide}; });
+CAFES.forEach(c => { AIP[c.n] = {n: c.n, loc: c.b, kind: 'cafe', open: c.open, addr: c.where + ' · ' + c.hours}; });
+PLAY.forEach(p => { AIP[p.n] = {n: p.n, loc: '학교 앞', out: 1, w: p.w, kind: 'play', pk: p.k, open: p.open, addr: p.addr + ' · ' + p.hours}; });
+[...new Set(MENU.map(m => m.b))].forEach(b => { const it = MENU.find(m => m.b === b); AIP[b] = it.o ? {n: b, loc: '학교 앞', out: 1, w: it.w, kind: 'food', brand: b, open: it.open, off: it.off, addr: it.memo} : {n: b, loc: '혜당관', kind: 'food', brand: b}; });
+const AICAT = (() => {
+  const mn = b => MENU.filter(m => m.b === b).map(m => m.n + ' ' + m.p).join(', ');
+  const outB = [...new Set(MENU.filter(m => m.o).map(m => m.b))];
+  return [
+    '[캠퍼스 건물] ' + Object.keys(AIP).filter(n => AIP[n].kind === 'bld').join(', ') + ' (아래에 따로 적지 않은 건물은 시설 정보가 없어. 들르기, 잠깐 걷기, 건물 앞에서 쉬기 정도만)',
+    '- 혜당관: 1층 1947_commons(학생식당, 1847마이샐러드), 2층 편의점',
+    '- 퇴계기념중앙도서관: 열람실에서 공부, 좌석은 좌석배정 앱에서 확인',
+    '- 체육관: 시설 이용 정보 없음. 운동을 넣으면 detail에 이용 가능 여부는 확인이 필요하다고 적어',
+    ...SPOT.map(s => '- ' + s.n + ': ' + s.info),
+    '[공부·휴식 자리]', ...SPOTS.filter(s => !s.todo && s.id !== 'bear' && !SPOT.some(x => x.n === s.n)).map(s => '- ' + s.n + ' (' + s.b + '): ' + s.guide + (s.book ? ', 당일 예약 불가라 사용자가 예약했다고 할 때만' : '')),
+    '[편의점] ' + Object.values(STORE).join(', ') + ' (place에는 건물 이름)',
+    '[카페]', ...CAFES.map(c => '- ' + c.n + ': ' + c.where + ', ' + c.hours + (c.quiet ? ', 조용히 쉬기 좋은 곳' : '') + (c.menu ? ', 음료: ' + CAFE.map(x => x.n + ' ' + x.p).join(', ') : '')),
+    '[학교 앞 놀거리] 정문 밖', ...PLAY.map(p => '- ' + p.n + ': ' + p.k + ', ' + p.hours + ', 정문에서 걸어서 ' + p.w + '분'),
+    '[학식] 혜당관 1층 1947_commons 안 가게, 식사 약 30분 (place에는 가게 이름)', ...STORE_ORDER.map(b => '- ' + b + ': ' + mn(b)),
+    '[학교 앞 식당] 정문 밖, 식사 25~35분 (place에는 가게 이름)', ...outB.map(b => { const it = MENU.find(m => m.b === b); return '- ' + b + ' (' + it.memo + ', 정문에서 걸어서 ' + it.w + '분): ' + mn(b); })
+  ].join('\n');
+})();
+function findSpot(name) {
+  if (AIP[name]) return AIP[name];
+  const q = nrm(name);
+  const k = Object.keys(AIP).find(x => nrm(x) === q); if (k) return AIP[k];
+  const hit = PLACES.find(p => p.a === q) || PLACES.find(p => p.a.length >= 3 && q.startsWith(p.a));
+  if (hit) {
+    if (hit.kind === 'cafe') return AIP[hit.c.n];
+    if (hit.kind === 'play') return AIP[hit.play || '콤마 PC방 단국대점'];
+    if (hit.kind === 'food') return AIP[hit.brand];
+    if (hit.label === '1947_commons') return AIP['1947_commons'];
+    return AIP[hit.loc] || null;
+  }
+  if (/휴게실/.test(q)) return AIP['혜당관 휴게실'];
+  if (/폭포/.test(q)) return AIP['폭포공원'];
+  if (/^(학식|학생식당)/.test(q)) return AIP['1947_commons'];
+  return null;
+}
+function findMenu(name, brand) {
+  const q = nrm(name), pool = brand ? MENU.filter(m => m.b === brand) : MENU;
+  return pool.find(m => m.n === name) || pool.find(m => nrm(m.n) === q) || MENU.find(m => nrm(m.n) === q) || null;
+}
+const txt = (x, k) => typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, k) : '';
+const isNone = x => !x || /^(null|none|없음)$/i.test(x);
+function cleanBlock(b, warn) {
+  if (!b || typeof b !== 'object') return null;
+  const pn = txt(b.place, 40), mn = txt(b.menu, 60), tag = txt(b.tag, 6), title = txt(b.title, 40);
+  let p = null, it = null;
+  if (!isNone(pn)) { p = findSpot(pn); if (!p) { warn.push('목록에 없는 장소(' + pn.slice(0, 16) + ')는 넣지 않았어요.'); return null; } }
+  if (!isNone(mn)) { it = findMenu(mn, p && p.brand); if (!it) warn.push('메뉴(' + mn.slice(0, 16) + ')를 찾지 못해 조건에 맞는 메뉴로 넣었어요.'); }
+  if (!it && p && (p.kind === 'food' || (p.n === '1947_commons' && /식사|점심|저녁|학식|밥|먹/.test(tag + title)))) {
+    const r = recommend({budget: p.brand ? Math.max(food.budget, 30000) : food.budget, time: 999, taste: food.taste, mood: 'ok', where: p.out ? 'out' : 'in', stores: p.brand ? [p.brand] : (food.stores.length ? food.stores : null), day});
+    it = r.length ? r[0].it : null;
+  }
+  if (it) p = AIP[it.b];
+  const m = Math.round(Number(b.minutes)), st = txt(b.start, 5), dn = txt(b.drink, 40);
+  const dr = !isNone(dn) && p && p.n === '1847마이샐러드' ? CAFE.find(x => x.n === dn || nrm(x.n) === nrm(dn)) : null;
+  return {p: p ? p.n : null, m: m >= 5 && m <= 300 ? m : 30, tag: tag === '이동' ? '' : tag, title, detail: txt(b.detail, 60), menu: it ? it.n : null, drink: dr ? dr.n : null, start: /^\d{1,2}:\d{2}$/.test(st) && toM(st) < 1440 ? fmt(toM(st)) : null};
+}
+function cleanFixed(f, v, warn) {
+  if (!f || typeof f !== 'object') return null;
+  const a = txt(f.start, 5), z = txt(f.end, 5), ok = /^\d{1,2}:\d{2}$/;
+  if (!ok.test(a) || !ok.test(z)) return null;
+  const A = toM(a), Z = toM(z);
+  if (!(Z > A && Z - A <= 360 && Z < 1440)) return null;
+  const pn = txt(f.place, 40), title = txt(f.title, 30);
+  let p = null;
+  if (!isNone(pn)) { p = findSpot(pn); if (!p) { warn.push('목록에 없는 장소(' + pn.slice(0, 16) + ')는 넣지 않았어요.'); return null; } }
+  const list = (tt[day] || []).slice().sort((x, y) => toM(x.s) - toM(y.s));
+  const near = list.filter(c => toM(c.e) <= A).pop() || list[0];
+  return {txt: title || v.slice(0, 60), act: 'visit', note: '', s: A, e: Z, kind: 'place', loc: p ? (p.out ? '학교 앞' : p.loc) : (near ? near.b : '혜당관'), label: title || (p ? p.n : '내 일정'), nop: p ? undefined : 1};
+}
+function aiPrompt(v) {
+  const list = (tt[day] || []).slice().sort((a, b) => toM(a.s) - toM(b.s));
+  const KEYP = ['정문', '혜당관', '퇴계기념중앙도서관', '폭포공원', '상경관', '국제관', '대학원동', '체육관'];
+  const short = n => n === '퇴계기념중앙도서관' ? '도서관' : n;
+  const wl = from => KEYP.filter(d => AIP[d].loc !== from).map(d => short(d) + ' ' + walk(from, AIP[d].loc) + '분').join(', ');
+  const pairs = []; KEYP.slice(0, 5).forEach((a, i) => KEYP.slice(i + 1, 5).forEach(b => pairs.push(short(a) + '-' + short(b) + ' ' + walk(AIP[a].loc, AIP[b].loc) + '분')));
+  const who = (x, no) => x.fixed ? '내 일정 "' + x.n + '"(' + x.b + ')' : no + '번째 수업 ' + x.n + '(' + x.b + ')';
+  const gl = lastGaps.map(g => g.id + ': ' + g.prev.e + '~' + g.next.s + ' (' + g.len + '분) · ' + who(g.prev, g.pk) + ' 끝 → ' + who(g.next, g.nk) + ' 시작' +
+    (g.pk && g.nk ? ' · ' + g.pk + '교시와 ' + g.nk + '교시 사이' : '') + ' · 정문까지 왕복 걷기 약 ' + (walk(g.prev.b, '정문') + walk('정문', g.next.b)) + '분' + (g.ai ? ' · 이미 AI로 바꾼 공강' : '') +
+    '\n  걷기: ' + (g.prev.b === g.next.b ? g.prev.b + '에서 오가는 데 ' + wl(g.prev.b) : g.prev.b + '에서 ' + wl(g.prev.b) + ' / ' + g.next.b + '까지 ' + wl(g.next.b)) +
+    '\n  지금 일정: ' + (g.steps.filter(s => s.k !== '이동').map(s => fmt(s.t) + ' ' + s.k + ' ' + s.title).join(' / ') || '걸어서 이동만 있음'));
+  const pref = '가격 ' + won(food.min) + '~' + won(food.budget) + ' · 끌리는 맛 ' + (food.taste.join(', ') || '상관없음') + ' · 먹을 곳 ' + ({all: '학식과 학교 앞 둘 다', in: '학식만', out: '학교 앞만'}[food.where] || '둘 다') +
+    (food.stores.length ? ' · 고른 학식당 ' + food.stores.join(', ') : '') + ' · 공강에 원하는 것 ' + (WANTS.filter(w => want[w.k]).map(w => w.l).join(', ') || '없음') +
+    (hist.length ? ' · 최근 먹은 가게 ' + [...new Set(hist.slice(0, 3).map(h => h.b))].join(', ') + '(되도록 겹치지 않게)' : '');
+  return '너는 단국대 죽전캠퍼스 학생의 공강 일정을 다시 짜 주는 도우미야. 아래 정보를 보고 사용자 요청대로 바꿀 공강의 새 일정을 JSON 하나로만 답해. JSON 밖에는 아무것도 쓰지 마.\n\n' +
+    '[요일] ' + day + '요일\n[수업 순서] ' + list.map((c, i) => (i + 1) + '번째 ' + c.s + '~' + c.e + ' ' + c.n + '(' + c.b + ')').join(' / ') + '\n' +
+    '사용자가 "N교시", "N번째 수업"이라고 하면 그날 N번째 수업을 뜻해.\n\n[공강 목록]\n' + gl.join('\n') + '\n\n[사용자 설정] ' + pref + '\n' +
+    '[걷는 시간] 주요 장소 사이: ' + pairs.join(', ') + '. 학교 앞 가게는 정문에서 편도 2~5분 더 걸려.\n\n' +
+    '[장소와 메뉴] place, menu, drink에는 아래 이름을 글자 그대로만 써.\n' + AICAT + '\n\n' +
+    '[답 형식]\n{"reply":"사용자에게 보여 줄 1~2문장. 해요체로 무엇을 어떻게 바꿨는지. 분 단위 시간은 쓰지 마","changes":[{"gap":"g1","reset":false,"blocks":[{"place":"장소 이름 또는 null","minutes":40,"tag":"2~4글자(놀기, 산책, 식사, 카페, 공부, 휴식 등)","title":"20자 안쪽 제목, 시간은 쓰지 마","detail":"30자 안쪽 한 줄 설명","menu":"식사면 메뉴 이름, 아니면 null","drink":"1847마이샐러드 음료 이름 또는 null","start":"사용자가 시각을 정한 일만 HH:MM, 아니면 null"}]}],"fixed":[]}\n' +
+    'fixed 항목 형식: {"start":"HH:MM","end":"HH:MM","place":"장소 이름 또는 null","title":"할 일"}\n\n[규칙]\n' +
+    '1. 요청과 관련된 공강만 changes에 넣어. 다른 공강은 넣지 마.\n' +
+    '2. 어느 공강인지 알 수 없는데 공강이 여러 개면 changes는 []로 두고 reply로 어느 공강을 바꿀지 공강 시간을 들어 짧게 물어봐. 공강이 하나뿐이면 그 공강을 바꿔. "모든 공강", "오늘 공강 전부"면 전부 바꿔.\n' +
+    '3. "원래대로", "처음처럼", "되돌려"면 그 공강에 {"gap":"g1","reset":true}만 넣어.\n' +
+    '4. blocks는 공강 동안 할 일을 순서대로 적어. 걷는 시간은 앱이 계산해서 넣으니 minutes에는 그곳에 머무는 시간만 적고, 걷는 시간을 빼고 남는 시간을 꽉 채워. 걷기가 공강의 절반을 넘지 않게 가까운 곳끼리 묶어.\n' +
+    '5. "~보단", "~말고", "~빼고", "싫어"라고 한 활동은 넣지 마. 지금 일정 중 사용자가 바꾸라고 하지 않은 부분, 특히 점심 식사는 되도록 남겨.\n' +
+    '6. 목록에 없는 장소, 메뉴, 가격, 영업시간, 시설을 지어내지 마. 장소가 따로 필요 없는 일(전화, 짐 정리 등)은 place를 null로 둬. 목록에 없는 곳을 원하면 그 일은 빼고 reply에 그 장소 정보는 이 웹에 없다고 말해.\n' +
+    '7. 영업시간 밖인 곳은 넣지 마. 학교 앞(정문 밖)은 오가는 시간을 빼고도 시간이 넉넉할 때만 넣어.\n' +
+    '8. 식사는 사용자 설정의 예산과 맛에 맞춰 고르되, 요청에 따로 말한 게 있으면 요청을 따라.\n' +
+    '9. "활동적으로", "신나게", "몸 쓰고 싶어"는 코인노래방, 폭포공원 산책처럼 움직이는 일로, "조용히", "쉬고 싶어"는 휴게실이나 조용한 카페로.\n' +
+    '10. 첫 수업 전이나 마지막 수업 뒤처럼 공강이 아닌 시간에 시각이 정해진 일을 넣어 달라고 하면 fixed에 넣어. 공강 안의 일은 그 공강 blocks에 start를 붙여 넣고 fixed에는 넣지 마. 수업 시간과 겹치면 넣지 말고 reply로 알려 줘.\n' +
+    '11. 일정과 상관없는 요청이면 changes는 []로 두고 reply로 이 칸에서 할 수 있는 일을 짧게 알려 줘.\n\n[사용자 요청] ' + v;
+}
+function applyAI(out, v) {
+  if (Array.isArray(out)) out = {changes: out};
+  if (!out || typeof out !== 'object') throw new Error('bad');
+  let ch = out.changes;
+  if (ch && typeof ch === 'object' && !Array.isArray(ch)) ch = Object.keys(ch).map(k => Object.assign({gap: k}, ch[k]));
+  ch = Array.isArray(ch) ? ch : [];
+  const plans = Object.assign({}, aiPlans[day] || {}), warn = [], done = [];
+  ch.slice(0, 8).forEach(c => {
+    if (!c || typeof c !== 'object') return;
+    const g = lastGaps.find(x => x.id === String(c.gap).trim());
+    if (!g) return;
+    if (c.reset === true || c.reset === 'true') { delete plans[g.key]; done.push(g); return; }
+    const blocks = (Array.isArray(c.blocks) ? c.blocks : []).slice(0, 8).map(b => cleanBlock(b, warn)).filter(Boolean);
+    if (!blocks.length) return;
+    plans[g.key] = {blocks, txt: v.slice(0, 120)};
+    done.push(g);
+  });
+  const fixed = (Array.isArray(out.fixed) ? out.fixed : []).slice(0, 4).map(f => cleanFixed(f, v, warn)).filter(Boolean);
+  return {plans, done, fixed, warn: [...new Set(warn)].slice(0, 3), reply: txt(out.reply, 220), asked: ch.length + (Array.isArray(out.fixed) ? out.fixed.length : 0)};
+}
+const snap = () => { undo = {day, ai: JSON.stringify(aiPlans[day] || {}), req: JSON.stringify(reqs[day] || [])}; };
+function commitAI(res) {
+  snap();
+  aiPlans[day] = res.plans;
+  const ks = new Set(res.done.map(g => g.k)), used = new Set(res.done.flatMap(g => g.used));
+  reqs[day] = (reqs[day] || []).filter((r, i) => !used.has(i) && (r.s !== undefined || !ks.has(r.gap))).concat(res.fixed);
+  keep('gongang-ai', aiPlans); keep('gongang-req', reqs);
+}
+function say(text, cls, warn, canUndo, jump) {
+  const m = $('reqMsg');
+  m.className = 'reqmsg' + (cls ? ' ' + cls : ''); m.textContent = text;
+  const link = (k, v, label) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.dataset[k] = v; b.textContent = label; m.append(' ', b); };
+  if (jump) link('jump', jump, '바뀐 일정 보기');
+  if (canUndo) link('undo', '1', '되돌리기');
+  (warn || []).forEach(w => { const s = document.createElement('span'); s.className = 'miss'; s.textContent = w; m.append(s); });
+}
+function aiDel(key) {
+  if (!aiPlans[day] || !aiPlans[day][key]) return;
+  snap(); delete aiPlans[day][key]; keep('gongang-ai', aiPlans); renderRoutine();
+  say('그 공강은 원래 일정으로 돌려놨어요.', 'wait', null, true);
+}
+// AI가 짠 블록을 실제 시간에 맞춰 펼쳐요: 걷는 시간은 앱이 계산하고, 남거나 모자란 시간은 머무는 시간으로 맞춰요
+function planAI(prev, next, ap, state) {
+  const steps = [], end = toM(next.s), P0 = {n: '@' + prev.b, loc: prev.b}, PN = {n: '@' + next.b, loc: next.b};
+  let t = toM(prev.e), cur = P0;
+  const leg = (a, b) => !a || !b || a.n === b.n ? 0 : a.out && b.out ? a.w + b.w : a.out ? a.w + walk('정문', b.loc) : b.out ? walk(a.loc, '정문') + b.w : a.loc === b.loc ? 0 : walk(a.loc, b.loc);
+  const why = p => p === PN ? (next.fixed ? '내 일정' : '다음 수업 강의실') : p.out ? '' : p.kind === 'food' ? '1947_commons' : p.n !== p.loc && !p.named ? p.n : '';
+  const mv = p => {
+    const w = leg(cur, p);
+    if (w > 0) {
+      const name = p.out ? '학교 앞 ' + p.n : (p.named || p.kind === 'bld') ? p.n : p.loc, y = why(p);
+      steps.push({t, at: p.out ? 'OUT' : p.loc, place: p.out ? p.n : undefined, k: '이동', w, title: name + '(으)로 이동', sub: (p.out && !cur.out ? '정문 지나 ' : '') + '걸어서 약 ' + w + '분' + (y ? ' · ' + y : '')});
+      t += w;
+    }
+    cur = p;
+  };
+  const emit = (x, d, late) => {
+    const b = x.b, p = x.p, it = x.it, here = p || cur, bits = [];
+    if (it) bits.push((it.o && !it.v ? '약 ' : '') + won(it.p));
+    bits.push(d + '분');
+    if (b.detail) bits.push(b.detail);
+    const dr = b.drink && cafeOf(b.drink); if (dr) bits.push('추천: ' + dr.n + ' ' + won(dr.p));
+    const open = (it && it.open) || (p && p.open);
+    if (open && !open.some(([a, z]) => t >= a && t + d <= z)) bits.push('이 시간엔 영업하지 않을 수 있어요');
+    const off = (it && it.off) || (p && p.off); if (off && off.includes(day)) bits.push(day + '요일 휴무');
+    if (it && !it.o && t < PEAK[1] && t + d > PEAK[0]) bits.push('11:50~12:30은 붐벼서 기다릴 수 있어요');
+    if (late) bits.push('원하던 시각보다 ' + late + '분 늦게 시작해요');
+    if (!p) bits.push('장소 정보가 없어 지도에는 넣지 않았어요');
+    const tag = b.tag || (it ? (it.o ? '학교 앞' : '학식') : p && p.kind === 'play' ? p.pk : p && p.kind === 'cafe' ? '카페' : '내 일정');
+    steps.push({t, at: here.out ? 'OUT' : here.loc, place: p && !(p.kind === 'food' && !p.out) ? p.n : undefined, addr: p && (p.out || p.kind === 'cafe' || p.named) ? p.addr : undefined, named: p && p.named ? 1 : undefined, nomap: p ? undefined : 1, k: tag, title: it ? it.n + ' (' + it.b + ')' : b.title || (p ? p.n : '내 일정'), sub: bits.join(' · '), more: it ? 1 : undefined});
+    if (it) state.ate = true;
+    if (p && p.kind === 'play') state.played = true;
+  };
+  const bl = (ap.blocks || []).map(b => {
+    if (!b || typeof b !== 'object') return null;
+    const p = b.p ? AIP[b.p] : null; if (b.p && !p) return null;
+    const it = b.menu ? MENU.find(m => m.n === b.menu && (!p || !p.brand || m.b === p.brand)) || null : null;
+    const m = Number(b.m) || 30, min = it ? (it.o ? 5 + it.m + 15 : CAMPUS_MEAL) : Math.max(5, Math.min(10, m));
+    return {b, p, it, min, want: Math.max(min, m), at: typeof b.start === 'string' && /^\d{1,2}:\d{2}$/.test(b.start) ? toM(b.start) : null};
+  }).filter(Boolean);
+  const segs = [{T: t, bs: []}];
+  bl.forEach(x => { const L = segs[segs.length - 1]; if (x.at != null && x.at >= L.T + 5 && x.at <= end - 5) segs.push({T: x.at, bs: [x], anch: 1}); else L.bs.push(x); });
+  segs.forEach((sg, si) => {
+    const nx = segs[si + 1], segEnd = nx ? nx.T : end, goal = nx ? nx.bs[0].p : PN;
+    const late = sg.anch && t > sg.T + 2 ? t - sg.T : 0;
+    t = Math.max(t, sg.T);
+    const bs = sg.bs.slice();
+    const legs = () => { let c = cur, s = 0; bs.forEach(x => { if (x.p) { s += leg(c, x.p); c = x.p; } }); return s + (goal ? leg(c, goal) : 0); };
+    const mins = () => bs.reduce((a, x) => a + x.min, 0);
+    while (bs.length && segEnd - t - legs() < mins()) bs.pop();
+    const stay = bs.map(x => x.min);
+    let extra = segEnd - t - legs() - mins();
+    if (sg.anch && bs.length && extra > 0) { const g = Math.min(extra, bs[0].want - stay[0]); stay[0] += g; extra -= g; }
+    const need = bs.map((x, i) => x.want - stay[i]), N = need.reduce((a, c) => a + c, 0);
+    if (extra > 0 && N > 0) { const f = Math.min(1, extra / N); need.forEach((q, i) => { const g = Math.floor(q * f); stay[i] += g; extra -= g; }); }
+    const flex = bs.map((x, i) => i).filter(i => !bs[i].it && !(sg.anch && i === 0));
+    if (extra > 0 && flex.length) { const W = flex.reduce((a, i) => a + bs[i].want, 0); let given = 0; flex.forEach(i => { const g = Math.floor(extra * bs[i].want / W); stay[i] += g; given += g; }); stay[flex[flex.length - 1]] += extra - given; extra = 0; }
+    bs.forEach((x, i) => { if (x.p) mv(x.p); emit(x, stay[i], i === 0 ? late : 0); t += stay[i]; });
+    if (extra >= 5) steps.push({t, at: cur.out ? 'OUT' : cur.loc, k: '여유', title: extra + '분 여유', sub: '남는 시간이에요. 천천히 움직여도 돼요', nomap: 1});
+    if (extra > 0) t += extra;
+    if (goal) mv(goal);
+  });
+  return steps;
+}
+const EXS = ['1교시와 2교시 사이 일정 바꿔줘. 공부보단 활동적으로 놀고 싶어', '점심은 학교 앞에서 매운 걸로 먹고 싶어', '마지막 공강은 조용히 쉬고 싶어', '첫 공강엔 카페에서 과제할래'];
+function aiUI(on) {
+  $('aiTag').hidden = !on; $('exC').hidden = !on;
+  $('exC').innerHTML = on ? EXS.map((x, i) => '<button class="chip" type="button" data-ex="' + i + '">' + esc(x) + '</button>').join('') : '';
+  $('reqI').placeholder = on ? '예: 1교시와 2교시 사이 일정 바꿔줘. 공부보단 활동적으로 놀고 싶어' : '예: 첫 번째와 두 번째 수업 사이에 학식';
+  $('reqHelp').textContent = on ? 'AI가 시간표와 장소, 메뉴 정보를 보고 공강 일정을 다시 짜요. 마음에 안 들면 이어서 말하거나 원래대로 되돌리면 돼요.' : '공강 순서나 시간을 함께 쓰면 거기에 맞춰 넣어요. 여러 개를 한 문장에 써도 돼요.';
+  $('reqF').querySelector('button').textContent = on ? '보내기' : '넣기';
+}
+
+function renderReqs(mine, state) {
+  $('reqL').innerHTML = mine.map(r => {
+    const when = r.s !== undefined ? fmt(r.s) + '~' + fmt(r.e) + ' · ' : r.gap ? r.gap + '번째와 ' + (r.gap + 1) + '번째 수업 사이 · ' : '';
+    const st = r.clash ? '<span class="sub miss">' + esc(r.clash) + ' 수업과 겹쳐서 넣지 못했어요</span>'
+      : r.s !== undefined ? '<span class="sub">시간표에 넣었어요</span>'
+      : state.done.has(r.i) ? '<span class="sub">공강에 넣었어요</span>'
+      : '<span class="sub miss">넣을 수 있는 공강이 없어요</span>';
+    return '<li><span>' + when + esc(r.label) + (r.act === 'meal' ? ' 식사' : r.act && r.act !== 'visit' && (r.note || ACT_L[r.act]) !== r.label ? ' ' + (r.note || ACT_L[r.act]) : '') + st + '</span><button class="del" type="button" data-rdel="' + r.i + '">삭제</button></li>';
+  }).join('') + Object.keys(aiPlans[day] || {}).map(key => {
+    const g = lastGaps.find(x => x.key === key), p = aiPlans[day][key] || {};
+    return '<li><span><span class="tag ai">AI</span>' + esc(key.replace('-', '~')) + ' 공강' + (g ? '<span class="sub">' + esc('“' + (p.txt || '') + '”') + '</span>' : '<span class="sub miss">시간표가 바뀌어서 지금은 이 공강이 없어요</span>') + '</span><button class="del" type="button" data-aidel="' + esc(key) + '">' + (g ? '원래대로' : '삭제') + '</button></li>';
+  }).join('');
+}
+function renderRoutine() {
+  if (heroDay !== day) { heroI = null; heroDay = day; }
+  hiNo = 0;
+  $('days').innerHTML = DAYS.map(d => { const n = (tt[d] || []).length; return '<button class="chip" type="button" aria-pressed="' + (d === day) + '" data-d="' + d + '" aria-label="' + d + '요일, 수업 ' + n + '개"><span class="dn" data-d="' + d + '">' + d + '</span><span class="dc" data-d="' + d + '">' + (n ? '수업 ' + n : '없음') + '</span></button>'; }).join('');
+  $('wantC').innerHTML = WANTS.map(w => '<button class="chip" type="button" data-want="' + w.k + '" aria-pressed="' + !!want[w.k] + '">' + w.l + '</button>').join('');
+  const list = (tt[day] || []).slice().sort((a, b) => toM(a.s) - toM(b.s));
+  tt[day] = list;
+  $('list').innerHTML = list.length ? list.map((c, i) =>
+    '<div class="cls" data-i="' + i + '"><input aria-label="과목명" data-f="n" value="' + esc(c.n) + '"><button class="del" type="button" data-del="' + i + '">삭제</button>' +
+    '<div class="row"><input type="time" aria-label="시작" data-f="s" value="' + c.s + '"><input type="time" aria-label="종료" data-f="e" value="' + c.e + '"></div>' +
+    '<div class="row one"><select aria-label="건물" data-f="b">' + BLD.map(b => '<option' + (b === c.b ? ' selected' : '') + '>' + b + '</option>').join('') + '</select>' + (c.chk ? '<span class="miss">AI가 건물을 못 읽었어요. 건물을 골라 주세요</span>' : '') + '</div></div>').join('')
+    : '<p class="sub">이 요일엔 수업이 없어요.</p>';
+  const mine = (reqs[day] || []).map((r, i) => Object.assign({i}, r));
+  const fixed = [], visitsList = [];
+  mine.forEach(r => {
+    if (r.s === undefined) { visitsList.push(r); return; }
+    const clash = list.find(c => toM(c.s) < r.e && r.s < toM(c.e));
+    r.clash = clash ? clash.n : null;
+    if (!clash) fixed.push({n: r.label, s: fmt(r.s), e: fmt(r.e), b: r.loc, fixed: 1, i: r.i, txt: r.txt, nop: r.nop});
+  });
+  const seq = list.concat(fixed).sort((a, b) => toM(a.s) - toM(b.s));
+  const mealReq = visitsList.find(v => v.kind === 'food' && v.gap != null);
+  const pref = {want, mood: 'ok', day, visits: visitsList, mealGap: mealReq ? mealReq.gap : null};
+  $('routeTitle').textContent = day + '요일 루트';
+  $('ttSum').textContent = day + '요일 수업 ' + list.length + '개' + (list.length ? ' · ' + list[0].s + '–' + list[list.length - 1].e : '');
+  if (!ttInit || !list.length || list.some(c => c.chk)) { if (!ttInit) $('ttBox').open = !list.length || matchMedia('(min-width: 1000px)').matches; else $('ttBox').open = true; ttInit = true; }
+  if (!list.length) { $('stats').innerHTML = ''; $('places').innerHTML = ''; lastStops = []; lastGaps = []; $('map').innerHTML = ''; renderReqs((reqs[day] || []).map((r, i) => Object.assign({i}, r)), {done: new Set()}); $('tl').innerHTML = '<li class="gh"><div class="empty">수업이 없는 날이에요. 수업을 추가하면 공강 루틴이 나와요.</div></li>'; renderHero([], !Object.values(tt).some(l => l && l.length)); return; }
+  const state = {ate: false, played: false, gapNo: 0, done: new Set()};
+  state.aiAte = seq.some((c, i) => { const nx = seq[i + 1]; if (!nx || toM(nx.s) <= toM(c.e)) return false; const ap = (aiPlans[day] || {})[c.e + '-' + nx.s]; return !!(ap && Array.isArray(ap.blocks) && ap.blocks.some(b => b && b.menu) && toM(c.e) < 870 && toM(nx.s) > 660); });
+  const stops = [];
+  const badge = (loc, label, extra) => { const no = stops.length + 1; stops.push(Object.assign({no, loc, label}, extra || {})); return numB(no, extra && extra.k); };
+  let html = '', gaps = 0, gapMin = 0, walkMin = 0;
+  const dayGaps = [], dayAI = aiPlans[day] || {};
+  seq.forEach((c, i) => {
+    const ck = c.fixed ? '내 일정' : '수업';
+    const cb = c.fixed && c.nop ? '' : badge(c.b, c.fixed ? c.n : c.n + ' 수업', {k: ck}), cno = cb ? stops.length : 0;
+    html += '<li class="cl"' + (cno ? ' data-st="' + cno + '"' : '') + ' style="--c:' + CV(ck) + '"><div class="tm">' + c.s + '</div><div class="rail"><span class="dot"></span></div><div class="card"><div class="hd">' + cb + (c.fixed ? '<span class="tag">내 일정</span>' : '') + '<strong>' + esc(c.n) + '</strong></div><span class="sub">' + c.s + '~' + c.e + ' · ' + (c.fixed ? esc(c.txt) : esc(c.b)) + '</span></div></li>';
+    const nx = seq[i + 1];
+    if (!nx) return;
+    const g = toM(nx.s) - toM(c.e);
+    if (g <= 0) return;
+    gaps++; gapMin += g;
+    const gkey = c.e + '-' + nx.s, ap = dayAI[gkey], useAI = !!(ap && Array.isArray(ap.blocks) && ap.blocks.length);
+    html += '<li class="gap gh"><div class="gaphead">공강 ' + durL(g) + (useAI ? '<span class="tag ai">AI로 바꿈</span><button class="link" type="button" data-aidel="' + esc(gkey) + '">원래대로</button>' : '') + '</div></li>';
+    state.gapNo++;
+    state.betweenK = seq.slice(0, i + 1).filter(x => !x.fixed).length;
+    state.laterGap = seq.slice(i + 1).some((x, j) => seq[i + j + 2] && toM(seq[i + j + 2].s) - toM(x.e) >= 45);
+    const before = new Set(state.done);
+    const steps = useAI ? planAI(c, nx, ap, state) : plan(c, nx, pref, state);
+    dayGaps.push({id: 'g' + state.gapNo, key: gkey, k: state.betweenK, prev: c, next: nx, len: g, pk: c.fixed ? 0 : list.indexOf(c) + 1, nk: nx.fixed ? 0 : list.indexOf(nx) + 1, steps, ai: useAI, used: [...state.done].filter(x => !before.has(x))});
+    const gst = [], G = dayGaps[dayGaps.length - 1]; let gw = 0;
+    steps.forEach(s => {
+      if (s.w) { walkMin += s.w; gw += s.w; }
+      const loc = s.at === 'OUT' ? '학교 앞' : (s.at || c.b);
+      const mv = s.k === '이동';
+      const b = mv || s.nomap ? '' : badge(loc, s.place || s.title, {addr: s.addr, named: s.named, spot: s.spot, k: s.k});
+      const no = b ? stops.length : 0;
+      if (!mv) gst.push({no, k: s.k, t: s.t, place: s.place || s.title});
+      const more = (s.more ? '<button class="link" type="button" data-go="food">다른 메뉴 보기</button>' : '') + (mv ? '<a class="kmap" href="' + kakaoTo(loc === '학교 앞' ? '' : loc, s.place) + '" target="_blank" rel="noopener">' + (loc === '베어토피아' ? '네이버지도에서 보기' : '카카오맵 길찾기') + '</a>' : '');
+      html += '<li class="gap' + (mv ? ' mv' : '') + '"' + (no ? ' data-st="' + no + '"' : '') + ' style="--c:' + CV(s.k) + '"><div class="tm s">' + fmt(s.t) + '</div><div class="rail"><span class="dot"></span></div><div class="card"><div class="hd">' + b + '<span class="tag">' + esc(s.k) + '</span></div><strong>' + esc(s.title) + '</strong><div class="sub">' + esc(s.sub) + '</div>' + more + '</div></li>';
+    });
+    G.stops = gst; G.walk = gw;
+  });
+  lastGaps = dayGaps;
+  $('tl').innerHTML = html;
+  $('stats').innerHTML = '<span>공강 <b>' + gaps + '</b>번</span><span>총 <b>' + gapMin + '</b>분</span><span>걷기 <b>' + walkMin + '</b>분</span><span>들르는 곳 <b>' + stops.length + '</b>곳</span>';
+  lastStops = stops; drawMap(stops);
+  renderHero(dayGaps, false);
+  renderReqs(mine, state);
+  const seen = {}; const cards = [];
+  const isCafe = st => CAFES.some(c => c.n === st.label);
+  stops.forEach(st => { const key = st.loc === '학교 앞' || isCafe(st) || st.named || st.spot ? st.label : st.loc; if (seen[key]) { seen[key].nos.push(st.no); return; } seen[key] = {st, nos: [st.no]}; cards.push(seen[key]); });
+  $('places').innerHTML = cards.map(x => {
+    const st = x.st, inf = st.named ? {} : INFO[st.loc] || {}, sp = st.spot && SPOTS.find(s => s.id === st.spot);
+    const name = st.loc === '학교 앞' || isCafe(st) || st.named || st.spot ? st.label : st.loc;
+    const nums = '<span class="nums">' + x.nos.map(n => numB(n, (stops[n - 1] || {}).k)).join('') + '</span>';
+    const link = '<a class="kmap" href="' + kakaoTo(st.loc === '학교 앞' ? '' : st.loc, st.label) + '" target="_blank" rel="noopener">' + (st.loc === '베어토피아' ? '네이버지도에서 보기' : '카카오맵 길찾기') + '</a>';
+    if (sp) return '<article class="spot">' +
+      (sp.photo ? '<img class="ph" src="' + esc(sp.photo) + '" alt="' + esc(sp.n) + ' 입구" loading="lazy">' : '<div class="ph none" aria-hidden="true">' + ICON.cam + '입구 사진 준비 중</div>') +
+      '<div class="bd"><div class="hd">' + nums + '<h4>' + esc(name) + '</h4>' + (sp.checked ? '<span class="vb ok">직접 확인 ' + esc(mmdd(sp.checked)) + '</span>' : '<span class="vb no">현장 확인 전</span>') + '</div>' +
+      '<p class="guide"><small>찾아가기</small>' + esc(sp.guide || '현장 조사 후 입력') + '</p>' +
+      '<ul class="facts"><li' + (sp.outlets ? '' : ' class="unk"') + '>' + ICON.plug + '콘센트 ' + esc(sp.outlets || '확인 필요') + '</li>' + (sp.seats ? '<li>' + ICON.seat + '좌석 ' + sp.seats + '석</li>' : '') + (sp.noise ? '<li>' + ICON.vol + '소음 ' + esc(sp.noise) + '</li>' : '') + '</ul>' + link + '</div></article>';
+    return '<article class="spot lite"><div class="bd"><div class="hd">' + nums + '<h4>' + esc(name) + '</h4></div><dl><dt>위치</dt><dd>' + esc(st.addr || inf.entr || '강의실') + '</dd>' +
+      (inf.seats ? '<dt>좌석</dt><dd>' + esc(inf.seats) + '</dd>' : '') + '</dl>' + link + '</div></article>';
+  }).join('');
+}
+
+function renderFood() {
+  $('budgetV').textContent = won(food.min) + ' ~ ' + won(food.budget);
+  $('budget').value = food.budget; $('budgetMin').value = food.min;
+  const R = x => (x - 3000) / 15000;
+  $('dual').style.setProperty('--a', R(food.min)); $('dual').style.setProperty('--b', R(food.budget));
+  if (!food.where) food.where = 'all';
+  $('whereC').innerHTML = WHERE.map(o => '<button class="chip" type="button" data-where="' + o.v + '" aria-pressed="' + (food.where === o.v) + '">' + o.l + '</button>').join('');
+  $('timeC').innerHTML = TIMES.map(o => '<button class="chip" type="button" data-time="' + o.v + '" aria-pressed="' + (food.time === o.v) + '">' + o.l + '</button>').join('');
+  $('storeC').innerHTML = STORE_ORDER.map(t => '<button class="chip" type="button" data-store="' + t + '" aria-pressed="' + food.stores.includes(t) + '">' + t + '</button>').join('');
+  $('kindC').innerHTML = KINDS.map(t => '<button class="chip" type="button" data-taste="' + t + '" aria-pressed="' + food.taste.includes(t) + '">' + t + '</button>').join('');
+  $('tasteC').innerHTML = TASTES.map(t => '<button class="chip" type="button" data-taste="' + t + '" aria-pressed="' + food.taste.includes(t) + '">' + t + '</button>').join('');
+  const mood = 'ok';
+  const recs = recommend({budget: food.budget, min: food.min, time: food.time, taste: food.taste, mood, where: food.where, day, stores: food.stores});
+  $('ctx').innerHTML = '<span class="tag">1947_commons 혼잡 11:50~12:30</span><span>' + day + '요일 기준</span><span>가격 <b>' + won(food.min) + '~' + won(food.budget) + '</b></span><span>시간 <b>' + (TIMES.find(o => o.v === food.time) || {l: food.time + '분'}).l + '</b></span><span>맛 <b>' + (food.taste.join(', ') || '상관없음') + '</b></span>' + (food.stores.length ? '<span>가게 <b>' + food.stores.join(', ') + '</b></span>' : '') + '<span>후보 <b>' + recs.length + '개</b></span>';
+  const uniq = []; recs.forEach(r => { if (uniq.length < 3 && !uniq.some(u => u.it.b === r.it.b)) uniq.push(r); });
+  recs.forEach(r => { if (uniq.length < 3 && !uniq.includes(r)) uniq.push(r); });
+  let top = uniq;
+  if (!food.stores.length && food.where === 'all' && top.length === 3 && !top.some(r => r.it.o)) { const o = recs.find(r => r.it.o); if (o) top = [top[0], top[1], o]; }
+  $('picks').innerHTML = recs.length ? top.map((r, i) =>
+    '<article class="ticket' + (i === 0 ? ' first' : '') + '"><span class="rk">' + (i + 1) + '</span><div class="tx"><span class="nm">' + esc(r.it.n) + '</span><span class="br">' + (r.it.o ? '학교 앞' : '학식') + ' · ' + esc(r.it.b) + ' · ' + esc(r.it.c) + (r.it.o ? ' · 오가는 데 약 ' + moveMin(r.it) + '분' : (speedOf(r.it) ? ' · 속도 ' + SPEED_L[speedOf(r.it)] : '')) + '</span><ul class="why">' + r.why.slice(0, 2).map(w => '<li>' + esc(w) + '</li>').join('') + '</ul>' + (r.it.memo ? '<span class="memo">' + esc(r.it.memo) + '</span>' : '') + '</div><span class="price">' + (r.it.o && !r.it.v ? '약 ' : '') + won(r.it.p) + '</span><button class="eat" type="button" data-eat="' + r.id + '">선택하기</button></article>').join('')
+    : '<div class="empty" style="grid-column:1/-1">조건에 맞는 메뉴가 없어요. 가격 범위를 넓히거나 시간을 넉넉하게 바꿔 보세요.</div>';
+  $('menuT').innerHTML = MENU.map((it, id) => ({it, id, total: need(it, '혜당관', '혜당관')})).sort((a, b) => (a.it.o || 0) - (b.it.o || 0) || (STORE_ORDER.indexOf(a.it.b) + 1 || 99) - (STORE_ORDER.indexOf(b.it.b) + 1 || 99) || a.it.b.localeCompare(b.it.b, 'ko') || a.it.p - b.it.p).map(x => '<tr><td data-l="메뉴">' + (x.it.r ? '<strong>' + x.it.n + '</strong>' : x.it.n) + '</td><td data-l="가게">' + esc(x.it.b) + '</td><td data-l="위치">' + (x.it.o ? '학교 앞 (이동 약 ' + moveMin(x.it) + '분)' : '학식') + (x.it.off ? ' <span class="sub">' + x.it.off.join('') + ' 휴무</span>' : '') + '</td><td class="n" data-l="가격">' + (x.it.o && !x.it.v ? '약 ' : '') + won(x.it.p) + (!x.it.o && x.it.v ? ' ✓' : '') + '</td></tr>').join('');
+  $('cafeT').innerHTML = CAFE.map(c => '<tr><td data-l="메뉴">' + c.n + '</td><td data-l="종류">' + c.k + '</td><td class="n" data-l="가격">' + won(c.p) + '</td></tr>').join('') + '<tr><td data-l="메뉴">샷 추가</td><td data-l="종류">옵션</td><td class="n" data-l="가격">' + won(700) + '</td></tr>';
+  $('hist').innerHTML = hist.length ? hist.slice(0, 5).map(h => '<li><span>' + esc(h.n) + ' · ' + esc(h.b) + '</span><span class="sub">' + esc(h.d) + '</span></li>').join('') : '<li><span class="sub">아직 기록이 없어요</span></li>';
+}
+
+function route() {
+  const f = location.hash === '#food';
+  $('viewR').hidden = f; $('viewF').hidden = !f;
+  $('tabR').setAttribute('aria-current', f ? 'false' : 'page');
+  $('tabF').setAttribute('aria-current', f ? 'page' : 'false');
+  f ? renderFood() : renderRoutine();
+}
+
+$('days').addEventListener('click', e => { const d = e.target.dataset.d; if (d) { day = d; renderRoutine(); } });
+$('list').addEventListener('change', e => {
+  const row = e.target.closest('.cls'); const f = e.target.dataset.f;
+  if (!row || !f) return;
+  tt[day][Number(row.dataset.i)][f] = e.target.value; if (f === 'b') delete tt[day][Number(row.dataset.i)].chk; keep('gongang-tt2', tt); renderRoutine();
+});
+$('list').addEventListener('click', e => { const i = e.target.dataset.del; if (i !== undefined) { tt[day].splice(Number(i), 1); keep('gongang-tt2', tt); renderRoutine(); } });
+$('add').addEventListener('click', () => {
+  const l = tt[day] || []; const last = l.length ? toM(l[l.length - 1].e) + 60 : 540;
+  l.push({n:'새 수업', s: fmt(Math.min(last, 1080)), e: fmt(Math.min(last + 75, 1155)), b:'혜당관'}); tt[day] = l; keep('gongang-tt2', tt); renderRoutine();
+});
+// 번호 배지 · 다음 공강 카드 · 지도 마커 연결 (화면 전용)
+$('viewR').addEventListener('click', e => {
+  const nb = e.target.closest('[data-no]'); if (nb) { pickStop(Number(nb.dataset.no), 'list'); return; }
+  const hb = e.target.closest('[data-hero]'); if (hb) { heroI = Math.max(0, (heroI || 0) + Number(hb.dataset.hero)); renderHero(lastGaps, false); const f = $('hero').querySelector('[data-hero="' + hb.dataset.hero + '"]:not(:disabled)') || $('hero').querySelector('.hnav button:not(:disabled)'); if (f) f.focus(); return; }
+  if (e.target.closest('[data-demo]') || e.target.id === 'demo') { loadDemo(); return; }
+  if (e.target.closest('[data-demoundo]') && demoUndo) { try { tt = JSON.parse(demoUndo); } catch (x) { return; } demoUndo = null; keep('gongang-tt2', tt); renderRoutine(); }
+});
+const mapPick = g => { const nos = g.dataset.nos.split(' ').map(Number), i = nos.indexOf(hiNo); pickStop(nos[(i + 1) % nos.length], 'map'); };
+$('map').addEventListener('click', e => { const g = e.target.closest('.mk'); if (g) mapPick(g); });
+$('map').addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.mk'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mapPick(g); } });
+$('tl').addEventListener('click', e => { const k = e.target.dataset.aidel; if (k !== undefined) { aiDel(k); return; } if (e.target.dataset.go === 'food') location.hash = 'food'; });
+document.querySelectorAll('.data table.stack').forEach(tb => { const h = [...tb.rows[0].cells].map(c => c.textContent); [...tb.tBodies[0].rows].forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = h[i] || ''; })); });
+function buildReqs(raws, v, classes, mode) {
+  raws = (raws || []).filter(o => o && typeof o === 'object');
+  let g0 = null;
+  if (mode === 'modify') {
+    const gm = v.match(/(첫|한|두|세|네|다섯|[1-5])\s*(?:번째|번|교시)/);
+    g0 = raws.map(o => Number(o.gap)).find(Boolean) || (gm ? ordNum(gm[1]) : null);
+    if (!g0) return {msg: '몇 번째 수업 사이 일정을 바꿀지 함께 적어 주세요. 예: 1교시와 2교시 사이 일정을 카페로 바꿔줘'};
+    raws.forEach(o => { if (!Number(o.gap)) o.gap = g0; });
+    if (!raws.some(o => o.activity || o.place)) return {msg: '어떻게 바꿀지 알려 주세요. 예: 카페에서 쉬고 싶어, 신나게 놀고 싶어'};
+  }
+  const errs = [], added = [];
+  raws.forEach(o => { let r; try { r = makeItem(o, classes); } catch (x) { r = {err: '요청'}; } if (r.req) { r.req.txt = r.req.txt || v; added.push(r.req); } else errs.push(r.why || '죄송하지만 이 웹에 없는 데이터입니다.' + (r.err && r.err !== '요청' && String(r.err).length <= 12 ? ' (' + r.err + ')' : '')); });
+  return {added, errs: [...new Set(errs)], g0};
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+$('reqF').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('reqI').value.trim(); if (!v) return;
+  const btn = $('reqF').querySelector('button'), msg = $('reqMsg');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  try {
+    // "수요일 ..."처럼 다른 요일을 하나만 말하면 그 요일로 옮겨서 바꿔요
+    const dm = [...new Set(v.match(/[월화수목금](?=요일)/g) || [])];
+    if (dm.length === 1 && dm[0] !== day && !/[월화수목금]요일\s*(처럼|같이|이랑|하고)/.test(v)) { day = dm[0]; renderRoutine(); }
+    const classes = (tt[day] || []).slice().sort((a, b) => toM(a.s) - toM(b.s));
+    let lead = '';
+    if (ask && lastGaps.length) {
+      say('AI가 ' + day + '요일 공강 일정을 다시 짜고 있어요. 10~20초쯤 걸려요.', 'wait busy');
+      let res = null;
+      const ac = typeof AbortController === 'function' ? new AbortController() : null, tm = setTimeout(() => ac && ac.abort(), 45000);
+      try { res = applyAI(await withTimeout(ask.json(aiPrompt(v), Object.assign({modelTier: 'default'}, ac ? {signal: ac.signal} : {})), 46000), v); }
+      catch (err) {
+        if (err && err.code === 'not_granted') { ask = null; aiUI(false); }
+        lead = err && err.code === 'rate_limited' ? 'AI 요청이 많아 잠시 쉬는 중이라 기본 방식으로 넣었어요. ' : err && err.code === 'not_granted' ? '' : 'AI가 답하지 않아 기본 방식으로 넣었어요. ';
+      } finally { clearTimeout(tm); }
+      if (res) {
+        if (res.done.length || res.fixed.length) { commitAI(res); $('reqI').value = ''; renderRoutine(); const jk = res.done.map(g => g.key).find(k => res.plans[k]); say(res.reply || '공강 일정을 바꿨어요.', 'ai', res.warn, true, jk); }
+        else say(res.reply || (res.asked ? 'AI가 짠 일정을 이 웹의 장소와 메뉴로 확인하지 못했어요. 조금 다르게 말해 주세요.' : '어느 공강을 어떻게 바꿀지 적어 주세요.'), 'ai', res.warn);
+        return;
+      }
+    }
+    // 규칙 기반 해석 (AI를 쓸 수 없거나 답이 없을 때)
+    const mode = isModify(v) ? 'modify' : 'add';
+    const res = buildReqs(ruleRead(v), v, classes, mode);
+    msg.className = 'reqmsg';
+    if (res.msg) { msg.textContent = lead + res.msg; return; }
+    msg.textContent = lead + (!res.added.length && !res.errs.length ? '죄송하지만 이 웹에 없는 데이터입니다.' : res.errs.join(' '));
+    if (!res.added.length) return;
+    if (mode === 'modify') { reqs[day] = (reqs[day] || []).filter(r => r.gap !== res.g0); msg.className = 'reqmsg wait'; msg.textContent = lead + res.g0 + '번째와 ' + (res.g0 + 1) + '번째 수업 사이 일정을 바꿨어요.' + (res.errs.length ? ' ' + res.errs.join(' ') : ''); }
+    const ks = new Set(res.added.map(r => r.gap).filter(Boolean).concat(mode === 'modify' ? [res.g0] : []));
+    if (aiPlans[day] && ks.size) { lastGaps.forEach(g => { if (ks.has(g.k)) delete aiPlans[day][g.key]; }); keep('gongang-ai', aiPlans); }
+    (reqs[day] = reqs[day] || []).push(...res.added); keep('gongang-req', reqs); $('reqI').value = ''; renderRoutine();
+  } catch (err) {
+    say('요청을 처리하지 못했어요. 문장을 조금 바꿔서 다시 넣어 주세요.');
+  } finally { btn.disabled = false; }
+});
+$('reqMsg').addEventListener('click', e => {
+  const jk = e.target.dataset.jump;
+  if (jk) { const h = [...document.querySelectorAll('#tl [data-aidel]')].find(b => b.dataset.aidel === jk); if (h) h.closest('li').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); return; }
+  if (!e.target.dataset.undo || !undo) return;
+  try { aiPlans[undo.day] = JSON.parse(undo.ai); reqs[undo.day] = JSON.parse(undo.req); } catch (x) { return; }
+  day = undo.day; undo = null;
+  keep('gongang-ai', aiPlans); keep('gongang-req', reqs); renderRoutine(); say('바꾸기 전으로 되돌렸어요.', 'wait');
+});
+$('exC').addEventListener('click', e => { const i = e.target.dataset.ex; if (i === undefined) return; $('reqI').value = EXS[Number(i)]; $('reqI').focus(); });
+$('reqL').addEventListener('click', e => { const k = e.target.dataset.aidel; if (k !== undefined) { aiDel(k); return; } const i = e.target.dataset.rdel; if (i === undefined) return; reqs[day].splice(Number(i), 1); keep('gongang-req', reqs); renderRoutine(); });
+$('wantC').addEventListener('click', e => { const k = e.target.dataset.want; if (!k) return; want[k] = !want[k]; keep('gongang-want', want); renderRoutine(); });
+mapRO.observe($('map'));
+$('budget').addEventListener('input', e => { food.budget = Math.max(Number(e.target.value), food.min + 500); keep('gongang-food2', food); renderFood(); });
+$('budgetMin').addEventListener('input', e => { food.min = Math.min(Number(e.target.value), food.budget - 500); keep('gongang-food2', food); renderFood(); });
+$('timeC').addEventListener('click', e => { const v = e.target.dataset.time; if (v) { food.time = Number(v); keep('gongang-food2', food); renderFood(); } });
+$('whereC').addEventListener('click', e => { const v = e.target.dataset.where; if (v) { food.where = v; keep('gongang-food2', food); renderFood(); } });
+const toggleTaste = e => { const v = e.target.dataset.taste; if (!v) return; food.taste = food.taste.includes(v) ? food.taste.filter(x => x !== v) : food.taste.concat(v); keep('gongang-food2', food); renderFood(); };
+$('tasteC').addEventListener('click', toggleTaste);
+$('kindC').addEventListener('click', toggleTaste);
+$('storeC').addEventListener('click', e => { const v = e.target.dataset.store; if (!v) return; food.stores = food.stores.includes(v) ? food.stores.filter(x => x !== v) : food.stores.concat(v); keep('gongang-food2', food); renderFood(); });
+$('picks').addEventListener('click', e => { const n = e.target.dataset.eat; if (n === undefined) return; const it = MENU[Number(n)]; hist.unshift({n: it.n, b: it.b, d: '오늘'}); hist = hist.slice(0, 10); keep('gongang-hist', hist); renderFood(); });
+$('clearH').addEventListener('click', () => { hist = []; keep('gongang-hist', hist); renderFood(); });
+let ask = null, pending = null;
+const imp = $('imp');
+const busy = msg => { imp.innerHTML = '<div class="imp"><span class="sub"></span></div>'; imp.querySelector('span').textContent = msg; };
+(window.claude && window.claude.use ? window.claude.use('sample') : Promise.resolve(null)).then(s => {
+  ask = s; if (s) aiUI(true);
+}).catch(() => {});
+
+async function shrink(file) {
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(b => r(b || file), 'image/jpeg', 0.9));
+  } catch (e) { return file; }
+}
+
+const readShot = async e => { // 에타 캡처 기능은 꺼 둠 (연결 안 됨)
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file || !ask) return;
+  busy('시간표를 읽는 중이에요. 10초쯤 걸려요.');
+  try {
+    const lim = await ask.limits();
+    if (!lim || !lim.images) { busy('지금은 이미지 읽기를 쓸 수 없어요. 시간표를 직접 입력해 주세요.'); return; }
+    const img = await shrink(file);
+    const prompt = '이 이미지는 대학교 시간표 앱(에브리타임) 캡처야. 보이는 수업 블록을 하나도 빠짐없이 읽어서 JSON 배열만 출력해. 다른 말은 쓰지 마.\n' +
+      '각 항목 형식: {"day":"월|화|수|목|금","name":"과목명","start":"HH:MM","end":"HH:MM","room":"블록에 적힌 강의실 글자 그대로","building":"아래 건물 목록 중 강의실에 해당하는 건물, 판단 못 하면 빈 문자열"}\n' +
+      '시간은 왼쪽 시간 축과 블록의 위아래 위치로 판단하고 5분 단위로 맞춰. 같은 과목이 여러 요일에 있으면 요일마다 따로 적어. 시간표가 아닌 이미지면 []를 출력해.\n' +
+      '건물 목록: ' + BLD.join(', ');
+    const out = await ask.json(prompt, {images: [img], modelTier: 'default'});
+    const arr = Array.isArray(out) ? out : (out && Array.isArray(out.classes) ? out.classes : []);
+    const ok = /^\d{1,2}:\d{2}$/;
+    pending = arr.filter(c => c && DAYS.includes(c.day) && ok.test(c.start) && ok.test(c.end) && toM(c.end) > toM(c.start))
+      .map(c => ({day: c.day, n: String(c.name || '수업').slice(0, 40), s: fmt(toM(c.start)), e: fmt(toM(c.end)), room: String(c.room || '').slice(0, 30), b: BLD.includes(c.building) ? c.building : ''}));
+    if (!pending.length) { busy('수업을 찾지 못했어요. 시간 축과 과목 칸이 보이게 다시 캡처해 주세요.'); return; }
+    pending.sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day) || toM(a.s) - toM(b.s));
+    const unknown = pending.filter(c => !c.b).length;
+    imp.innerHTML = '<div class="imp"><strong>' + pending.length + '개 수업을 읽었어요</strong><div class="scroll"><table><thead><tr><th>요일</th><th>과목</th><th>시간</th><th>강의실</th></tr></thead><tbody>' +
+      pending.map(c => '<tr><td>' + c.day + '</td><td>' + esc(c.n) + '</td><td class="n">' + c.s + '~' + c.e + '</td><td' + (c.b ? '' : ' class="warn"') + '>' + esc(c.room || '-') + (c.b ? '<br><span class="sub">' + c.b + '</span>' : '<br><span class="sub">건물 확인 필요</span>') + '</td></tr>').join('') +
+      '</tbody></table></div>' + (unknown ? '<p class="note warn">건물을 못 알아본 ' + unknown + '개는 넣은 뒤 건물을 꼭 골라 주세요. 고르기 전엔 혜당관 기준으로 계산해요.</p>' : '') +
+      '<p class="note">시간은 칸 위치로 읽어서 몇 분 틀릴 수 있어요.</p><div class="btns"><button class="yes" type="button" data-imp="ok">시간표에 넣기</button><button class="no" type="button" data-imp="no">취소</button></div></div>';
+  } catch (err) {
+    pending = null;
+    busy(err && err.code === 'rate_limited' ? '요청이 많아요. 잠시 뒤 다시 올려 주세요.' : err && err.code === 'not_granted' ? '이미지 읽기 권한이 없어요. 직접 입력해 주세요.' : '읽지 못했어요. 다른 캡처로 다시 해 주세요.');
+  }
+};
+
+imp.addEventListener('click', e => {
+  const a = e.target.dataset.imp;
+  if (!a) return;
+  if (a === 'ok' && pending) {
+    const next = {}; DAYS.forEach(d => next[d] = []);
+    pending.forEach(c => next[c.day].push(c.b ? {n: c.n, s: c.s, e: c.e, b: c.b} : {n: c.n, s: c.s, e: c.e, b: '혜당관', chk: 1}));
+    tt = next; keep('gongang-tt2', tt);
+    day = DAYS.find(d => tt[d].length) || '월';
+  }
+  pending = null; imp.innerHTML = ''; renderRoutine();
+});
+
+window.addEventListener('hashchange', route);
+if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } }
+route();
+}
+</script>
+
+<!-- 3D intro (added): Three.js r0.160, pinned -->
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script>
+(() => {
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+  const slides = [...intro.querySelectorAll('.islide')];
+  const fills = [...intro.querySelectorAll('.idash i')];
+  const dots = [...intro.querySelectorAll('.igrid b')];
+  const RANGES = [[-1, .2], [.25, .47], [.5, .72], [.75, 2]];
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // per-letter blur-up titles; screen readers get the whole line
+  intro.querySelectorAll('.ititle').forEach(t => {
+    let k = 0;
+    const html = t.innerHTML.split(/(<br\s*\/?>)/i).map(part => /^<br/i.test(part) ? part
+      : [...part].map(c => c === ' ' ? ' ' : '<span class="ch" style="transition-delay:' + (k++ * 0.035).toFixed(3) + 's">' + c + '</span>').join('')).join('');
+    const label = t.textContent.replace(/\s+/g, ' ').trim();
+    t.innerHTML = '<span class="sr"></span><span aria-hidden="true">' + html + '</span>';
+    t.firstChild.textContent = label;
+  });
+
+  const state = window.__intro = {p: 0};
+  let queued = false;
+  function update() {
+    queued = false;
+    const span = intro.offsetHeight - innerHeight;
+    const p = span > 0 ? clamp(-intro.getBoundingClientRect().top / span) : 0;
+    state.p = p;
+    slides.forEach((s, i) => s.classList.toggle('on', p >= RANGES[i][0] && p <= RANGES[i][1]));
+    fills.forEach((f, i) => { f.style.transform = 'scaleY(' + clamp((p - i * .25) / .25) + ')'; });
+    dots.forEach((d, i) => {
+      let sp = 90 + (i * 55) % 180; if (i % 2 === 0) sp = -sp;
+      const y = (((i * 17) % 80 + 10 + p * sp) % 100 + 100) % 100;
+      d.style.top = y + '%';
+    });
+    intro.classList.toggle('past', p > .03);
+  }
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, {passive: true});
+  addEventListener('resize', onScroll);
+  update();
+
+  // "바로 시작하기": scroll to the tool without touching the hash (the app routes on #food)
+  intro.querySelector('.iskip').addEventListener('click', e => {
+    e.preventDefault();
+    const a = document.getElementById('app');
+    a.scrollIntoView({behavior: reduce.matches ? 'auto' : 'smooth', block: 'start'});
+    a.focus({preventScroll: true});
+  });
+
+  // 3D only when WebGL works and motion is welcome; otherwise the still bear
+  const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+  if (reduce.matches || !hasGL) { intro.classList.add('static'); return; }
+  const go = () => import('./assets/intro3d.js').then(m => m.start(intro, state)).catch(err => { console.warn('intro 3D off:', err); intro.classList.add('static'); });
+  const later = () => ('requestIdleCallback' in window ? requestIdleCallback(go, {timeout: 1500}) : setTimeout(go, 300));
+  document.readyState === 'complete' ? later() : addEventListener('load', later, {once: true});
+})();
+</script>
+
+</body></html>
