@@ -1817,7 +1817,9 @@ route();
   const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
   // the still is only fetched when it is actually shown
   const still = () => { intro.classList.add('static'); const im = intro.querySelector('.intro-still'); if (im && !im.src) im.src = im.dataset.src; };
-  if (reduce.matches || !hasGL) { still(); return; }
+  // debug: add ?intro=static to the URL to force the fallback (see DEBUG.md)
+  const forceStill = new URLSearchParams(location.search).get('intro') === 'static';
+  if (reduce.matches || !hasGL || forceStill) { still(); return; }
   const go = () => import('./assets/intro3d.js').then(m => m.start(intro, state)).catch(err => { console.warn('intro 3D off:', err); still(); });
   const later = () => ('requestIdleCallback' in window ? requestIdleCallback(go, {timeout: 1500}) : setTimeout(go, 300));
   document.readyState === 'complete' ? later() : addEventListener('load', later, {once: true});
