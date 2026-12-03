@@ -455,7 +455,7 @@ h2,h3,.top h1,.guide{font-family:var(--display);letter-spacing:-.02em}
   <div class="intro-stage">
     <div class="intro-bg" aria-hidden="true"></div>
     <canvas class="intro-gl" aria-hidden="true"></canvas>
-    <img class="intro-still" src="assets/bear.png" alt="" onerror="this.remove()">
+    <img class="intro-still" data-src="assets/bear.png" alt="" onerror="this.remove()">
     <div class="ihline" aria-hidden="true"></div>
     <div class="igrid" aria-hidden="true"><span><b></b><b></b></span><span><b></b><b></b></span><span><b></b><b></b></span><span><b></b><b></b></span><span><b></b><b></b></span></div>
     <div class="idash" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
@@ -1815,8 +1815,10 @@ route();
 
   // 3D only when WebGL works and motion is welcome; otherwise the still bear
   const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
-  if (reduce.matches || !hasGL) { intro.classList.add('static'); return; }
-  const go = () => import('./assets/intro3d.js').then(m => m.start(intro, state)).catch(err => { console.warn('intro 3D off:', err); intro.classList.add('static'); });
+  // the still is only fetched when it is actually shown
+  const still = () => { intro.classList.add('static'); const im = intro.querySelector('.intro-still'); if (im && !im.src) im.src = im.dataset.src; };
+  if (reduce.matches || !hasGL) { still(); return; }
+  const go = () => import('./assets/intro3d.js').then(m => m.start(intro, state)).catch(err => { console.warn('intro 3D off:', err); still(); });
   const later = () => ('requestIdleCallback' in window ? requestIdleCallback(go, {timeout: 1500}) : setTimeout(go, 300));
   document.readyState === 'complete' ? later() : addEventListener('load', later, {once: true});
 })();
